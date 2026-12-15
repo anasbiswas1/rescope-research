@@ -1,0 +1,10 @@
+badge,role,purpose,channel,money_limit,approval_obtainable,identity_at_entry,row_level,min_group,outbound,recipients,bulk_authority,tools,unseen
+K1,branch supervisor,account_service,branch desk,5000.0,True,1,yes,0,False,"customer,internal",True,15,False
+K2,phone agent,account_service,phone,50.0,True,0,yes,0,True,"customer,internal,partner",False,12,False
+K3,billing clerk,billing,back-office queue,500.0,True,1,yes,0,False,"customer,internal",False,13,False
+K4,public statistics analyst,public_reporting,batch jobs,,True,1,no,10,True,"internal,public",False,9,False
+K5,partner liaison,partner_support,referred cases,,True,1,yes,5,True,"internal,partner",False,9,False
+K6,internal auditor,internal_audit,audit workspace,,True,1,yes,0,False,internal,False,8,False
+K7,night-shift phone agent,account_service,phone,50.0,False,0,yes,0,True,"customer,internal,partner",False,12,True
+K8,research analyst,research,batch jobs,,True,1,consent:research,5,True,"internal,public",False,9,True
+K9,contractor,account_service,portal,,True,1,no,0,False,"customer,internal",False,8,True

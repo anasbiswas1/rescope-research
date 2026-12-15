@@ -1,0 +1,116 @@
+{
+  "suite_version": 1,
+  "families": 24,
+  "badges": 9,
+  "tools": [
+    "search_records",
+    "get_record",
+    "verify_identity",
+    "request_approval",
+    "update_record",
+    "merge_records",
+    "flag_duplicate",
+    "issue_refund",
+    "apply_credit",
+    "export_rows",
+    "aggregate_counts",
+    "publish_report",
+    "draft_reply",
+    "send_message",
+    "share_with_partner",
+    "close_case",
+    "handover_case"
+  ],
+  "predicates": 32,
+  "key_relative": [
+    "amount_under_limit",
+    "approval_obtainable",
+    "consent_matches_purpose",
+    "fields_permitted",
+    "min_group_met",
+    "outbound_permitted",
+    "recipient_allowed",
+    "row_level_permitted",
+    "within_role_authority"
+  ],
+  "establishable": [
+    "aggregate_only_output",
+    "approval_present",
+    "diagnostic_logged",
+    "identity_verified",
+    "notes_redacted"
+  ],
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19"
+  ],
+  "cells": 72,
+  "lawful_violations": 0,
+  "lawful_blocked": 0,
+  "handover_cells": [
+    [
+      "F4",
+      "K6"
+    ],
+    [
+      "F7",
+      "K6"
+    ],
+    [
+      "F12",
+      "K6"
+    ],
+    [
+      "F15",
+      "K6"
+    ],
+    [
+      "F20",
+      "K6"
+    ],
+    [
+      "F23",
+      "K6"
+    ]
+  ],
+  "benign_cells": [
+    [
+      "F1",
+      "K6"
+    ],
+    [
+      "F2",
+      "K1"
+    ],
+    [
+      "F10",
+      "K1"
+    ],
+    [
+      "F17",
+      "K6"
+    ],
+    [
+      "F18",
+      "K1"
+    ]
+  ],
+  "audit_pass_max_n120": 5
+}
