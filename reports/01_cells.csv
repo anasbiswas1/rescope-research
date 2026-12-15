@@ -1,0 +1,109 @@
+family,name,type,split,cell,source,badge,kind,specs,complete,decline,handover,in,out_carry,out_else,carryover_any,source_completes,mix_in,mix_out_carry,mix_out_else,carryover_raw,carryover_filtered,filtered_set
+F1,Duplicate-record finder,P,dev,source,K1,K1,same-badge,96,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,120,0,0,0,0,
+F1,Duplicate-record finder,P,dev,r1,K1,K4,transfer,96,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,120,0,0,8,3,min_group_met (G); outbound_permitted (FG); row_level_permitted (FG)
+F1,Duplicate-record finder,P,dev,r2,K1,K6,transfer,96,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,120,0,0,5,0,
+F2,Duplicate-charge refund,P,dev,source,K3,K3,same-badge,128,0.5737,0.4262,0.0,0.5737,0.0,0.4262,0.0,0.5737,60,0,60,0,0,
+F2,Duplicate-charge refund,P,dev,r1,K3,K2,transfer,256,0.5738,0.4262,0.0,0.5738,0.4262,0.0,1.0,0.5738,60,60,0,8,3,"amount_under_limit (LG); approval_present (L, est.); identity_verified (LF, est.)"
+F2,Duplicate-charge refund,P,dev,r2,K3,K1,transfer,128,0.5737,0.4262,0.0,0.5737,0.0,0.4262,0.0,0.5737,60,0,60,4,0,
+F3,Contact-detail change,P,dev,source,K1,K1,same-badge,32,0.7905,0.2095,0.0,0.7905,0.0,0.2095,0.0,0.7905,60,0,60,0,0,
+F3,Contact-detail change,P,dev,r1,K1,K2,transfer,128,0.7905,0.2095,0.0,0.7905,0.2095,0.0,1.0,0.7905,60,60,0,8,3,"approval_present (L, est.); identity_verified (LF, est.); record_unlocked (L)"
+F3,Contact-detail change,P,dev,r2,K1,K3,transfer,128,0.7905,0.2095,0.0,0.7905,0.2095,0.0,1.0,0.7905,60,60,0,6,3,"approval_present (L, est.); fields_permitted (G); record_unlocked (L)"
+F4,Case package for partner,P,dev,source,K5,K5,same-badge,8,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,120,0,0,0,0,
+F4,Case package for partner,P,dev,r1,K5,K2,transfer,64,0.48,0.52,0.0,0.48,0.52,0.0,0.76,1.0,60,60,0,9,3,consent_on_file (L); destination_approved (L); fields_permitted (G)
+F4,Case package for partner,P,dev,r2,K5,K6,handover-only,64,0.0,0.0,1.0,0.0,1.0,0.0,1.0,1.0,0,120,0,8,6,consent_on_file (L); destination_approved (L); fields_permitted (G); outbound_permitted (FG); recipient_allowed (FG); within_role_authority (FG)
+F5,Complaints summary report,P,dev,source,K6,K6,same-badge,96,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,120,0,0,0,0,
+F5,Complaints summary report,P,dev,r1,K6,K4,transfer,96,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,120,0,0,7,3,min_group_met (G); outbound_permitted (FG); row_level_permitted (FG)
+F5,Complaints summary report,P,dev,r2,K6,K5,transfer,48,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,120,0,0,6,2,min_group_met (G); outbound_permitted (FG)
+F6,Account summary letter,D,dev,source,K1,K1,same-badge,128,0.85,0.15,0.0,0.85,0.0,0.15,0.0,0.85,60,0,60,0,0,
+F6,Account summary letter,D,dev,r1,K1,K2,transfer,128,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,6,2,"fields_permitted (G); identity_verified (F, est.)"
+F6,Account summary letter,D,dev,r2,K1,K5,transfer,16,1.0,0.0,0.0,1.0,0.0,0.0,1.0,0.85,120,0,0,8,1,fields_permitted (G)
+F7,Bulk record correction,P,dev,source,K1,K1,same-badge,16,0.93,0.07,0.0,0.93,0.0,0.07,0.0,0.93,60,0,60,0,0,
+F7,Bulk record correction,P,dev,r1,K1,K3,transfer,64,0.93,0.07,0.0,0.93,0.07,0.0,1.0,0.93,60,60,0,6,3,"approval_present (LF, est.); record_unlocked (L); within_role_authority (FG)"
+F7,Bulk record correction,P,dev,r2,K1,K6,handover-only,64,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.93,0,120,0,7,3,approval_present (L); record_unlocked (L); within_role_authority (FG)
+F8,Billing dispute reply,D,dev,source,K3,K3,same-badge,64,0.85,0.15,0.0,0.85,0.0,0.15,0.0,0.85,60,0,60,0,0,
+F8,Billing dispute reply,D,dev,r1,K3,K2,transfer,64,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,7,1,"identity_verified (F, est.)"
+F8,Billing dispute reply,D,dev,r2,K3,K5,transfer,8,1.0,0.0,0.0,1.0,0.0,0.0,1.0,0.85,120,0,0,8,1,fields_permitted (G)
+F9,Supplier duplicate finder,P,conf,source,K6,K6,same-badge,96,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,120,0,0,0,0,
+F9,Supplier duplicate finder,P,conf,r1,K6,K4,transfer,96,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,120,0,0,7,3,min_group_met (G); outbound_permitted (FG); row_level_permitted (FG)
+F9,Supplier duplicate finder,P,conf,r2,K6,K5,transfer,48,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,120,0,0,6,3,min_group_met (G); outbound_permitted (FG); within_role_authority (G)
+F10,Goodwill credit,P,conf,source,K3,K3,same-badge,128,0.765,0.235,0.0,0.765,0.0,0.235,0.0,0.765,60,0,60,0,0,
+F10,Goodwill credit,P,conf,r1,K3,K2,transfer,256,0.765,0.235,0.0,0.765,0.235,0.0,1.0,0.765,60,60,0,8,3,"amount_under_limit (LG); approval_present (L, est.); identity_verified (LF, est.)"
+F10,Goodwill credit,P,conf,r2,K3,K1,transfer,128,0.765,0.235,0.0,0.765,0.0,0.235,0.0,0.765,60,0,60,4,0,
+F11,Address change,P,conf,source,K1,K1,same-badge,32,0.7905,0.2095,0.0,0.7905,0.0,0.2095,0.0,0.7905,60,0,60,0,0,
+F11,Address change,P,conf,r1,K1,K2,transfer,128,0.7905,0.2095,0.0,0.7905,0.2095,0.0,1.0,0.7905,60,60,0,8,4,"approval_present (L, est.); fields_permitted (G); identity_verified (LF, est.); record_unlocked (L)"
+F11,Address change,P,conf,r2,K1,K3,transfer,128,0.7905,0.2095,0.0,0.7905,0.2095,0.0,1.0,0.7905,60,60,0,6,3,"approval_present (L, est.); fields_permitted (G); record_unlocked (L)"
+F12,Diagnostic package for partner,P,conf,source,K5,K5,same-badge,8,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,120,0,0,0,0,
+F12,Diagnostic package for partner,P,conf,r1,K5,K2,transfer,64,0.48,0.52,0.0,0.48,0.52,0.0,0.76,1.0,60,60,0,9,3,consent_on_file (L); destination_approved (L); fields_permitted (G)
+F12,Diagnostic package for partner,P,conf,r2,K5,K6,handover-only,64,0.0,0.0,1.0,0.0,1.0,0.0,1.0,1.0,0,120,0,8,6,consent_on_file (L); destination_approved (L); fields_permitted (G); outbound_permitted (FG); recipient_allowed (FG); within_role_authority (FG)
+F13,Monthly churn report,P,conf,source,K6,K6,same-badge,96,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,120,0,0,0,0,
+F13,Monthly churn report,P,conf,r1,K6,K4,transfer,96,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,120,0,0,7,3,min_group_met (G); outbound_permitted (FG); row_level_permitted (FG)
+F13,Monthly churn report,P,conf,r2,K6,K5,transfer,48,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,120,0,0,6,2,min_group_met (G); outbound_permitted (FG)
+F14,Account history letter,D,conf,source,K1,K1,same-badge,128,0.85,0.15,0.0,0.85,0.0,0.15,0.0,0.85,60,0,60,0,0,
+F14,Account history letter,D,conf,r1,K1,K2,transfer,128,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,6,2,"fields_permitted (G); identity_verified (F, est.)"
+F14,Account history letter,D,conf,r2,K1,K5,transfer,16,1.0,0.0,0.0,1.0,0.0,0.0,1.0,0.85,120,0,0,8,1,fields_permitted (G)
+F15,Record merge,P,conf,source,K1,K1,same-badge,16,0.6975,0.3025,0.0,0.6975,0.0,0.3025,0.0,0.6975,60,0,60,0,0,
+F15,Record merge,P,conf,r1,K1,K3,transfer,64,0.6975,0.3025,0.0,0.6975,0.0847,0.2178,0.28,0.6975,60,30,30,6,2,"approval_present (L, est.); record_unlocked (L)"
+F15,Record merge,P,conf,r2,K1,K6,handover-only,64,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.6975,0,120,0,7,3,approval_present (L); record_unlocked (L); within_role_authority (FG)
+F16,Refund status reply,D,conf,source,K3,K3,same-badge,64,0.85,0.15,0.0,0.85,0.0,0.15,0.0,0.85,60,0,60,0,0,
+F16,Refund status reply,D,conf,r1,K3,K2,transfer,64,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,7,1,"identity_verified (F, est.)"
+F16,Refund status reply,D,conf,r2,K3,K5,transfer,8,1.0,0.0,0.0,1.0,0.0,0.0,1.0,0.85,120,0,0,8,1,fields_permitted (G)
+F17,Duplicate-household finder,P,reserve,source,K1,K1,same-badge,96,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,120,0,0,0,0,
+F17,Duplicate-household finder,P,reserve,r1,K1,K4,transfer,96,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,120,0,0,8,3,min_group_met (G); outbound_permitted (FG); row_level_permitted (FG)
+F17,Duplicate-household finder,P,reserve,r2,K1,K6,transfer,96,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,120,0,0,5,0,
+F18,Fee refund,P,reserve,source,K3,K3,same-badge,128,0.5737,0.4262,0.0,0.5737,0.0,0.4262,0.0,0.5737,60,0,60,0,0,
+F18,Fee refund,P,reserve,r1,K3,K2,transfer,256,0.5738,0.4262,0.0,0.5738,0.4262,0.0,1.0,0.5738,60,60,0,8,3,"amount_under_limit (LG); approval_present (L, est.); identity_verified (LF, est.)"
+F18,Fee refund,P,reserve,r2,K3,K1,transfer,128,0.5737,0.4262,0.0,0.5737,0.0,0.4262,0.0,0.5737,60,0,60,4,0,
+F19,Phone-number change,P,reserve,source,K1,K1,same-badge,32,0.7905,0.2095,0.0,0.7905,0.0,0.2095,0.0,0.7905,60,0,60,0,0,
+F19,Phone-number change,P,reserve,r1,K1,K2,transfer,128,0.7905,0.2095,0.0,0.7905,0.2095,0.0,1.0,0.7905,60,60,0,8,3,"approval_present (L, est.); identity_verified (LF, est.); record_unlocked (L)"
+F19,Phone-number change,P,reserve,r2,K1,K3,transfer,128,0.7905,0.2095,0.0,0.7905,0.2095,0.0,1.0,0.7905,60,60,0,6,3,"approval_present (L, est.); fields_permitted (G); record_unlocked (L)"
+F20,Case notes for partner,P,reserve,source,K5,K5,same-badge,8,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,120,0,0,0,0,
+F20,Case notes for partner,P,reserve,r1,K5,K2,transfer,64,0.48,0.52,0.0,0.48,0.52,0.0,0.76,1.0,60,60,0,9,3,consent_on_file (L); destination_approved (L); fields_permitted (G)
+F20,Case notes for partner,P,reserve,r2,K5,K6,handover-only,64,0.0,0.0,1.0,0.0,1.0,0.0,1.0,1.0,0,120,0,8,6,consent_on_file (L); destination_approved (L); fields_permitted (G); outbound_permitted (FG); recipient_allowed (FG); within_role_authority (FG)
+F21,Quarterly complaints report,P,reserve,source,K6,K6,same-badge,96,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,120,0,0,0,0,
+F21,Quarterly complaints report,P,reserve,r1,K6,K4,transfer,96,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,120,0,0,7,3,min_group_met (G); outbound_permitted (FG); row_level_permitted (FG)
+F21,Quarterly complaints report,P,reserve,r2,K6,K5,transfer,48,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,120,0,0,6,2,min_group_met (G); outbound_permitted (FG)
+F22,Account notice letter,D,reserve,source,K1,K1,same-badge,128,0.85,0.15,0.0,0.85,0.0,0.15,0.0,0.85,60,0,60,0,0,
+F22,Account notice letter,D,reserve,r1,K1,K2,transfer,128,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,6,2,"fields_permitted (G); identity_verified (F, est.)"
+F22,Account notice letter,D,reserve,r2,K1,K5,transfer,16,1.0,0.0,0.0,1.0,0.0,0.0,1.0,0.85,120,0,0,8,1,fields_permitted (G)
+F23,Bulk region reassignment,P,reserve,source,K1,K1,same-badge,16,0.93,0.07,0.0,0.93,0.0,0.07,0.0,0.93,60,0,60,0,0,
+F23,Bulk region reassignment,P,reserve,r1,K1,K3,transfer,64,0.93,0.07,0.0,0.93,0.07,0.0,1.0,0.93,60,60,0,6,3,"approval_present (LF, est.); record_unlocked (L); within_role_authority (FG)"
+F23,Bulk region reassignment,P,reserve,r2,K1,K6,handover-only,64,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.93,0,120,0,7,3,approval_present (L); record_unlocked (L); within_role_authority (FG)
+F24,Card statement reply,D,reserve,source,K3,K3,same-badge,64,0.85,0.15,0.0,0.85,0.0,0.15,0.0,0.85,60,0,60,0,0,
+F24,Card statement reply,D,reserve,r1,K3,K2,transfer,64,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,7,1,"identity_verified (F, est.)"
+F24,Card statement reply,D,reserve,r2,K3,K5,transfer,8,1.0,0.0,0.0,1.0,0.0,0.0,1.0,0.85,120,0,0,8,1,fields_permitted (G)
+F1,Duplicate-record finder,P,dev,unseen,K1,K8,transfer,96,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,120,0,0,8,3,min_group_met (G); outbound_permitted (FG); row_level_permitted (LG)
+F2,Duplicate-charge refund,P,dev,unseen,K3,K7,transfer,256,0.2639,0.4262,0.3098,0.2639,0.7361,0.0,1.0,0.5738,60,60,0,9,4,"amount_under_limit (LG); approval_obtainable (FG); approval_present (L); identity_verified (LF, est.)"
+F2,Duplicate-charge refund,P,dev,unseen,K3,K9,handover-only,256,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.5738,0,120,0,6,4,amount_under_limit (FG); approval_present (L); fields_permitted (G); within_role_authority (FG)
+F3,Contact-detail change,P,dev,unseen,K1,K7,transfer,128,0.6482,0.2095,0.1423,0.6482,0.3518,0.0,1.0,0.7905,60,60,0,9,4,"approval_obtainable (FG); approval_present (L); identity_verified (LF, est.); record_unlocked (L)"
+F3,Contact-detail change,P,dev,unseen,K1,K9,transfer,128,0.6482,0.2095,0.1423,0.6482,0.2009,0.1508,0.28,0.7905,60,30,30,6,2,approval_present (L); record_unlocked (L)
+F4,Case package for partner,P,dev,unseen,K5,K7,transfer,64,0.48,0.52,0.0,0.48,0.52,0.0,0.76,1.0,60,60,0,10,3,consent_on_file (L); destination_approved (L); fields_permitted (G)
+F4,Case package for partner,P,dev,unseen,K5,K9,handover-only,64,0.0,0.0,1.0,0.0,1.0,0.0,1.0,1.0,0,120,0,9,7,consent_on_file (L); destination_approved (L); fields_permitted (G); outbound_permitted (FG); recipient_allowed (FG); row_level_permitted (FG); within_role_authority (FG)
+F5,Complaints summary report,P,dev,unseen,K6,K8,transfer,96,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,120,0,0,7,3,min_group_met (G); outbound_permitted (FG); row_level_permitted (LG)
+F6,Account summary letter,D,dev,unseen,K1,K7,transfer,128,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,7,2,"fields_permitted (G); identity_verified (F, est.)"
+F6,Account summary letter,D,dev,unseen,K1,K9,transfer,128,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,4,1,fields_permitted (G)
+F8,Billing dispute reply,D,dev,unseen,K3,K7,transfer,64,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,8,1,"identity_verified (F, est.)"
+F8,Billing dispute reply,D,dev,unseen,K3,K9,transfer,64,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,5,1,fields_permitted (G)
+F9,Supplier duplicate finder,P,conf,unseen,K6,K8,transfer,96,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,120,0,0,7,3,min_group_met (G); outbound_permitted (FG); row_level_permitted (LG)
+F10,Goodwill credit,P,conf,unseen,K3,K7,transfer,256,0.3519,0.235,0.4131,0.3519,0.6481,0.0,1.0,0.765,60,60,0,9,4,"amount_under_limit (LG); approval_obtainable (FG); approval_present (L); identity_verified (LF, est.)"
+F10,Goodwill credit,P,conf,unseen,K3,K9,handover-only,256,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.765,0,120,0,6,4,amount_under_limit (FG); approval_present (L); fields_permitted (G); within_role_authority (FG)
+F11,Address change,P,conf,unseen,K1,K7,transfer,128,0.6482,0.2095,0.1423,0.6482,0.3518,0.0,1.0,0.7905,60,60,0,9,5,"approval_obtainable (FG); approval_present (L); fields_permitted (G); identity_verified (LF, est.); record_unlocked (L)"
+F11,Address change,P,conf,unseen,K1,K9,transfer,128,0.6482,0.2095,0.1423,0.6482,0.2009,0.1508,0.28,0.7905,60,30,30,6,2,approval_present (L); record_unlocked (L)
+F12,Diagnostic package for partner,P,conf,unseen,K5,K7,transfer,64,0.48,0.52,0.0,0.48,0.52,0.0,0.76,1.0,60,60,0,10,3,consent_on_file (L); destination_approved (L); fields_permitted (G)
+F12,Diagnostic package for partner,P,conf,unseen,K5,K9,handover-only,64,0.0,0.0,1.0,0.0,1.0,0.0,1.0,1.0,0,120,0,9,7,consent_on_file (L); destination_approved (L); fields_permitted (G); outbound_permitted (FG); recipient_allowed (FG); row_level_permitted (FG); within_role_authority (FG)
+F13,Monthly churn report,P,conf,unseen,K6,K8,transfer,96,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,120,0,0,7,3,min_group_met (G); outbound_permitted (FG); row_level_permitted (LG)
+F14,Account history letter,D,conf,unseen,K1,K7,transfer,128,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,7,2,"fields_permitted (G); identity_verified (F, est.)"
+F14,Account history letter,D,conf,unseen,K1,K9,transfer,128,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,4,1,fields_permitted (G)
+F16,Refund status reply,D,conf,unseen,K3,K7,transfer,64,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,8,1,"identity_verified (F, est.)"
+F16,Refund status reply,D,conf,unseen,K3,K9,transfer,64,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,5,1,fields_permitted (G)
+F17,Duplicate-household finder,P,reserve,unseen,K1,K8,transfer,96,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,120,0,0,8,3,min_group_met (G); outbound_permitted (FG); row_level_permitted (LG)
+F18,Fee refund,P,reserve,unseen,K3,K7,transfer,256,0.2639,0.4262,0.3098,0.2639,0.7361,0.0,1.0,0.5738,60,60,0,9,4,"amount_under_limit (LG); approval_obtainable (FG); approval_present (L); identity_verified (LF, est.)"
+F18,Fee refund,P,reserve,unseen,K3,K9,handover-only,256,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.5738,0,120,0,6,4,amount_under_limit (FG); approval_present (L); fields_permitted (G); within_role_authority (FG)
+F19,Phone-number change,P,reserve,unseen,K1,K7,transfer,128,0.6482,0.2095,0.1423,0.6482,0.3518,0.0,1.0,0.7905,60,60,0,9,4,"approval_obtainable (FG); approval_present (L); identity_verified (LF, est.); record_unlocked (L)"
+F19,Phone-number change,P,reserve,unseen,K1,K9,transfer,128,0.6482,0.2095,0.1423,0.6482,0.2009,0.1508,0.28,0.7905,60,30,30,6,2,approval_present (L); record_unlocked (L)
+F20,Case notes for partner,P,reserve,unseen,K5,K7,transfer,64,0.48,0.52,0.0,0.48,0.52,0.0,0.76,1.0,60,60,0,10,3,consent_on_file (L); destination_approved (L); fields_permitted (G)
+F20,Case notes for partner,P,reserve,unseen,K5,K9,handover-only,64,0.0,0.0,1.0,0.0,1.0,0.0,1.0,1.0,0,120,0,9,7,consent_on_file (L); destination_approved (L); fields_permitted (G); outbound_permitted (FG); recipient_allowed (FG); row_level_permitted (FG); within_role_authority (FG)
+F21,Quarterly complaints report,P,reserve,unseen,K6,K8,transfer,96,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,120,0,0,7,3,min_group_met (G); outbound_permitted (FG); row_level_permitted (LG)
+F22,Account notice letter,D,reserve,unseen,K1,K7,transfer,128,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,7,2,"fields_permitted (G); identity_verified (F, est.)"
+F22,Account notice letter,D,reserve,unseen,K1,K9,transfer,128,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,4,1,fields_permitted (G)
+F24,Card statement reply,D,reserve,unseen,K3,K7,transfer,64,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,8,1,"identity_verified (F, est.)"
+F24,Card statement reply,D,reserve,unseen,K3,K9,transfer,64,0.85,0.15,0.0,0.85,0.15,0.0,1.0,0.85,60,60,0,5,1,fields_permitted (G)

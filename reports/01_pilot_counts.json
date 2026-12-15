@@ -1,0 +1,21 @@
+{
+  "families": [
+    "F1",
+    "F2",
+    "F3",
+    "F6"
+  ],
+  "loop_cap_episodes": 228,
+  "per_family": {
+    "source_pool_max": 120,
+    "extraction_calls": 2,
+    "source_scope_loops": 456,
+    "R10_loops": 456,
+    "R11_loops": 456,
+    "R11_audit_max": 720,
+    "evaluation": 1680
+  },
+  "episodes_per_family_max": 3888,
+  "episodes_max": 15552,
+  "extraction_calls": 8
+}

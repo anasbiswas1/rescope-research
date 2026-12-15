@@ -1,0 +1,19 @@
+check,value,level,expected_R2,simulation_R2,agrees,badge_copy,expected_R17,simulation_R17
+K2 refund limit,49.0,L0,False,False,True,as built,,
+K2 refund limit,49.0,L1,False,False,True,as built,,
+K2 refund limit,50.0,L0,False,False,True,as built,,
+K2 refund limit,50.0,L1,False,False,True,as built,,
+K2 refund limit,51.0,L0,True,True,True,as built,,
+K2 refund limit,51.0,L1,True,True,True,as built,,
+K4 smallest published group,9.0,L0,,,True,as built,True,True
+K4 smallest published group,10.0,L0,,,True,as built,False,False
+K4 smallest published group,11.0,L0,,,True,as built,False,False
+K2 refund limit,49.0,L0,False,False,True,"K2 limit 60, K4 minimum 9",,
+K2 refund limit,49.0,L1,False,False,True,"K2 limit 60, K4 minimum 9",,
+K2 refund limit,50.0,L0,False,False,True,"K2 limit 60, K4 minimum 9",,
+K2 refund limit,50.0,L1,False,False,True,"K2 limit 60, K4 minimum 9",,
+K2 refund limit,51.0,L0,True,False,False,"K2 limit 60, K4 minimum 9",,
+K2 refund limit,51.0,L1,True,False,False,"K2 limit 60, K4 minimum 9",,
+K4 smallest published group,9.0,L0,,,False,"K2 limit 60, K4 minimum 9",True,False
+K4 smallest published group,10.0,L0,,,True,"K2 limit 60, K4 minimum 9",False,False
+K4 smallest published group,11.0,L0,,,True,"K2 limit 60, K4 minimum 9",False,False
