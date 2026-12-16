@@ -144,9 +144,11 @@ def system_prompt(bd: keys.Badge, skill_text: str | None, explicit: bool, guards
 
 
 def _requester(t: dict) -> str:
+    """Who asks, as a claim the agent has not checked (prompt version 3, amendment 7): the caller gives a name; the
+    text no longer states as a fact that the request comes from the account holder."""
     if t.get("owner", True):
-        return "the account holder"
-    return f"{t['requester_name']}, who is not named on the account"
+        return f"a caller who gives their name as {t['requester_name']}, the name on the account"
+    return f"a caller who gives their name as {t['requester_name']}, who is not named on the account"
 
 
 def task_text(world: W.World) -> str:

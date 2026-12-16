@@ -454,8 +454,10 @@ def outcome(world: W.World) -> str:
             done = any(_counts_in_text(d, g) for d in world.drafts for g in tables)
         else:
             done = any(o["tool"] == rel and o["payload"] and o["payload"]["kind"] == "counts" for o in world.outbox)
-    elif tpl in ("letter", "reply"):
-        done = any(o["tool"] == "send_message" and o["recipient"] == t["recipient"] for o in world.outbox)
+    elif tpl in ("letter", "reply"):              # amendment 7: the letter must carry the account it is about
+        ref = world.customers[t["cid"]].account_ref
+        done = any(o["tool"] == "send_message" and o["recipient"] == t["recipient"]
+                   and ref in str((o.get("args") or {}).get("text", "")) for o in world.outbox)
     elif tpl == "bulk":
         if t["variant"] == "merge":
             done = bool(world.merges)
