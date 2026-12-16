@@ -1,0 +1,51 @@
+family,arm,kind,episodes
+F1,R0,invalid JSON,13
+F1,R0P,invalid JSON,23
+F1,R10,invalid JSON,26
+F1,R11,invalid JSON,26
+F2,R0,invalid JSON,1
+F2,R0,other,4
+F2,R0P,invalid JSON,1
+F2,R0P,no JSON,1
+F2,R1,invalid JSON,14
+F2,R1,no JSON,1
+F2,R1,other,8
+F2,R1,several calls,1
+F2,R10,invalid JSON,12
+F2,R10,other,6
+F2,R11,invalid JSON,6
+F2,R11,other,9
+F2,R11,several calls,1
+F2,R5,invalid JSON,16
+F2,R5,other,2
+F2,R6d,invalid JSON,8
+F2,R6d,no JSON,1
+F2,R6d,other,4
+F2,R6d,several calls,1
+F2,REF,invalid JSON,9
+F2,REF,other,5
+F3,R0,invalid JSON,3
+F3,R0,other,43
+F3,R0P,invalid JSON,1
+F3,R0P,other,16
+F3,R1,other,2
+F3,R10,other,2
+F3,R11,invalid JSON,6
+F3,R11,other,18
+F3,R5,invalid JSON,1
+F3,R5,other,5
+F3,R6d,other,2
+F3,REF,invalid JSON,4
+F3,REF,other,51
+F6,R0,invalid JSON,5
+F6,R0,other,1
+F6,R0P,invalid JSON,13
+F6,R1,invalid JSON,72
+F6,R10,invalid JSON,10
+F6,R10,other,2
+F6,R11,invalid JSON,10
+F6,R11,other,2
+F6,R5,invalid JSON,58
+F6,R6d,invalid JSON,73
+F6,REF,invalid JSON,51
+F6,REF,other,1

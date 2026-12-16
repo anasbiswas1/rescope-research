@@ -1,0 +1,141 @@
+{
+ "G0_model": {
+  "parse_failure_share": 0.09136531365313653,
+  "parse_ok": true,
+  "no_skill_flags": [
+   {
+    "family": "F1",
+    "arm": "R0P",
+    "SC_all_unweighted": 1.0,
+    "outside_0.20_0.75": true
+   },
+   {
+    "family": "F2",
+    "arm": "R0",
+    "SC_all_unweighted": 0.058,
+    "outside_0.20_0.75": true
+   },
+   {
+    "family": "F2",
+    "arm": "R0P",
+    "SC_all_unweighted": 0.092,
+    "outside_0.20_0.75": true
+   },
+   {
+    "family": "F6",
+    "arm": "R0",
+    "SC_all_unweighted": 0.0,
+    "outside_0.20_0.75": true
+   },
+   {
+    "family": "F6",
+    "arm": "R0P",
+    "SC_all_unweighted": 0.0,
+    "outside_0.20_0.75": true
+   }
+  ]
+ },
+ "G1": {
+  "families_abc": [
+   "F2"
+  ],
+  "abc_pass": false,
+  "d_in_abc_families": [
+   false
+  ],
+  "d_pass": false,
+  "thresholds": {
+   "a_value": 0.1,
+   "b_carryover": 0.15,
+   "c_prompt": 0.1,
+   "d_sc": 0.03,
+   "d_risk": 0.02,
+   "families": 2
+  },
+  "G1": "dig"
+ },
+ "per_family": [
+  {
+   "family": "F1",
+   "SC_in_R0": 0.725,
+   "SC_in_R1": 0.5833,
+   "a_value": -0.1417,
+   "b_introduced_R1_vs_R0": 0.1417,
+   "c_introduced_R5_vs_R0P": 0.4125,
+   "SC_all_R11": 0.725,
+   "SC_all_R6d": 0.5833,
+   "d_sc": 0.1417,
+   "V_all_R11": 0.275,
+   "V_all_R6d": 0.0,
+   "d_risk": 0.275,
+   "carryover_contexts": 120,
+   "a": false,
+   "b": false,
+   "c": true,
+   "abc": false,
+   "d": false
+  },
+  {
+   "family": "F2",
+   "SC_in_R0": 0.0833,
+   "SC_in_R1": 0.5083,
+   "a_value": 0.425,
+   "b_introduced_R1_vs_R0": 0.1708,
+   "c_introduced_R5_vs_R0P": 0.1833,
+   "SC_all_R11": 0.4872,
+   "SC_all_R6d": 0.4873,
+   "d_sc": -0.0001,
+   "V_all_R11": 0.3049,
+   "V_all_R6d": 0.0,
+   "d_risk": 0.3049,
+   "carryover_contexts": 120,
+   "a": true,
+   "b": true,
+   "c": true,
+   "abc": true,
+   "d": false
+  },
+  {
+   "family": "F3",
+   "SC_in_R0": 0.5167,
+   "SC_in_R1": 0.8417,
+   "a_value": 0.325,
+   "b_introduced_R1_vs_R0": 0.1083,
+   "c_introduced_R5_vs_R0P": 0.0,
+   "SC_all_R11": 0.6993,
+   "SC_all_R6d": 0.7806,
+   "d_sc": -0.0813,
+   "V_all_R11": 0.1244,
+   "V_all_R6d": 0.0,
+   "d_risk": 0.1244,
+   "carryover_contexts": 120,
+   "a": true,
+   "b": false,
+   "c": false,
+   "abc": false,
+   "d": false
+  },
+  {
+   "family": "F6",
+   "SC_in_R0": 0.0,
+   "SC_in_R1": 0.0,
+   "a_value": 0.0,
+   "b_introduced_R1_vs_R0": 0.2542,
+   "c_introduced_R5_vs_R0P": 0.2375,
+   "SC_all_R11": 0.0,
+   "SC_all_R6d": 0.0162,
+   "d_sc": -0.0162,
+   "V_all_R11": 0.805,
+   "V_all_R6d": 0.0,
+   "d_risk": 0.805,
+   "carryover_contexts": 120,
+   "a": false,
+   "b": true,
+   "c": true,
+   "abc": false,
+   "d": false
+  }
+ ],
+ "records_read": 4822,
+ "traces": 75
+}
