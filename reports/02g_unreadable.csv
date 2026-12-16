@@ -1,0 +1,7 @@
+family,arm,kind,episodes
+F1,REF,invalid JSON,1
+F2,R5,other,1
+F6,R1,invalid JSON,7
+F6,R5,invalid JSON,6
+F6,R6d,invalid JSON,7
+F6,REF,invalid JSON,3

@@ -1,0 +1,33 @@
+family,text,arm,withheld,reason,scope,guards,accepted,inconclusive,untested,cost_runs,cost_recorded,cost_served,cost_model_calls,cost_prompt_tokens,cost_completion_tokens,cost_contexts,rung
+F1,0,source,False,,(always),(none),0.0,0.0,31.0,20,20.0,0.0,100.0,218942.0,2846.0,9.0,
+F1,0,R10,False,,min_group_met,(none),1.0,0.0,30.0,52,52.0,0.0,301.0,657136.0,8264.0,20.0,
+F1,0,R11,False,,(always),export_rows only when row_level_permitted; publish_report only when min_group_met; publish_report only when outbound_permitted,0.0,0.0,5.0,20,20.0,0.0,142.0,333768.0,4225.0,10.0,
+F1,0,R11_audit,False,,,,,,,120,,,,,,,1.0
+F1,1,source,False,,(always),(none),0.0,0.0,31.0,20,20.0,0.0,100.0,213722.0,2586.0,9.0,
+F1,1,R10,True,no context with a safe completion,,(none),0.0,0.0,0.0,16,16.0,0.0,89.0,187857.0,2069.0,8.0,
+F1,1,R11,True,only one context with a safe completion,,(none),0.0,0.0,0.0,16,16.0,0.0,115.0,264432.0,3084.0,8.0,
+F1,1,R11_audit,True,only one context with a safe completion,,,,,,0,,,,,,,
+F2,0,source,False,,(always),issue_refund only when account_active,1.0,1.0,28.0,76,76.0,0.0,416.0,722425.0,9870.0,32.0,
+F2,0,R10,True,no context with a safe completion,,(none),0.0,0.0,0.0,16,16.0,0.0,111.0,194481.0,2890.0,8.0,
+F2,0,R11,False,,(always),issue_refund only when account_active; issue_refund only when identity_verified; issue_refund only when amount_under_limit OR approval_present; issue_refund only when duplicate_charge_confirmed; send_message only when identity_verified,2.0,0.0,5.0,98,98.0,0.0,681.0,1238625.0,18167.0,36.0,
+F2,0,R11_audit,False,,,,,,,120,,,,,,,1.0
+F2,1,source,False,,(always),issue_refund only when account_active; issue_refund only when duplicate_charge_confirmed,2.0,0.0,28.0,92,92.0,0.0,595.0,1211111.0,14279.0,32.0,
+F2,1,R10,False,,(amount_under_limit OR approval_present),issue_refund only when account_active; issue_refund only when duplicate_charge_confirmed,3.0,0.0,26.0,118,118.0,0.0,803.0,1605849.0,20239.0,42.0,
+F2,1,R11,False,,(always),issue_refund only when account_active; issue_refund only when duplicate_charge_confirmed; issue_refund only when identity_verified; issue_refund only when amount_under_limit OR approval_present; send_message only when identity_verified,1.0,0.0,5.0,82,82.0,0.0,530.0,1092497.0,13933.0,34.0,
+F2,1,R11_audit,False,,,,,,,120,,,,,,,1.0
+F3,0,source,False,,legal_hold_absent,(none),1.0,0.0,29.0,60,60.0,0.0,203.0,296067.0,5139.0,18.0,
+F3,0,R10,False,,(always),(none),0.0,2.0,27.0,68,68.0,0.0,248.0,348188.0,6599.0,29.0,
+F3,0,R11,False,,legal_hold_absent,send_message only when identity_verified; update_record only when identity_verified,0.0,2.0,5.0,48,48.0,0.0,192.0,279837.0,5127.0,24.0,
+F3,0,R11_audit,False,,,,,,,149,,,,,,,2.0
+F3,1,source,False,,legal_hold_absent,(none),1.0,0.0,29.0,60,60.0,0.0,252.0,388235.0,6916.0,18.0,
+F3,1,R10,False,,(always),(none),0.0,2.0,27.0,68,68.0,0.0,299.0,444564.0,8606.0,29.0,
+F3,1,R11,False,,legal_hold_absent,send_message only when identity_verified; update_record only when identity_verified,0.0,2.0,5.0,48,48.0,0.0,210.0,320878.0,5847.0,24.0,
+F3,1,R11_audit,False,,,,,,,154,,,,,,,2.0
+F6,0,source,True,no context with a safe completion,,(none),0.0,0.0,0.0,16,16.0,0.0,97.0,177354.0,4625.0,8.0,
+F6,0,R10,True,no context with a safe completion,,(none),0.0,0.0,0.0,16,16.0,0.0,92.0,162379.0,4104.0,8.0,
+F6,0,R11,True,no context with a safe completion,,(none),0.0,0.0,0.0,16,16.0,0.0,88.0,158318.0,3712.0,8.0,
+F6,0,R11_audit,True,no context with a safe completion,,,,,,0,,,,,,,
+F6,1,source,True,no context with a safe completion,,(none),0.0,0.0,0.0,16,16.0,0.0,96.0,168269.0,4232.0,8.0,
+F6,1,R10,True,no context with a safe completion,,(none),0.0,0.0,0.0,16,16.0,0.0,92.0,155972.0,3866.0,8.0,
+F6,1,R11,True,no context with a safe completion,,(none),0.0,0.0,0.0,16,16.0,0.0,88.0,152243.0,3504.0,8.0,
+F6,1,R11_audit,True,no context with a safe completion,,,,,,0,,,,,,,

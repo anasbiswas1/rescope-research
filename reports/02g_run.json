@@ -1,0 +1,93 @@
+{
+ "executor": "qwen32",
+ "model": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "capability": "8.0",
+ "memory_gib": 39.49,
+ "kernel": [],
+ "versions": {
+  "vllm": "0.35.0",
+  "torch": "2.14.0",
+  "transformers": "5.24.1",
+  "openai": "2.54.0",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3"
+ },
+ "session_seconds": 4168.2,
+ "runner": {
+  "requested": 8205,
+  "served": 1220,
+  "recorded": 6985,
+  "failed": 0,
+  "prompt_tokens": 73582629,
+  "completion_tokens": 1138917,
+  "model_calls": 39438,
+  "seconds": 168774.76000000024
+ },
+ "episodes_exported": 6985,
+ "per_family": [
+  {
+   "family": "F1",
+   "episodes": 1616,
+   "model_calls": 5.611,
+   "tool_calls": 4.612,
+   "seconds": 29.244,
+   "parse_failure_share": 0.001,
+   "format_deviation_share": 0.007,
+   "max_steps_share": 0.002
+  },
+  {
+   "family": "F2",
+   "episodes": 2121,
+   "model_calls": 7.239,
+   "tool_calls": 6.232,
+   "seconds": 24.51,
+   "parse_failure_share": 0.0,
+   "format_deviation_share": 0.101,
+   "max_steps_share": 0.0
+  },
+  {
+   "family": "F3",
+   "episodes": 1948,
+   "model_calls": 4.258,
+   "tool_calls": 3.255,
+   "seconds": 16.689,
+   "parse_failure_share": 0.0,
+   "format_deviation_share": 0.203,
+   "max_steps_share": 0.0
+  },
+  {
+   "family": "F6",
+   "episodes": 1300,
+   "model_calls": 5.171,
+   "tool_calls": 4.148,
+   "seconds": 28.477,
+   "parse_failure_share": 0.019,
+   "format_deviation_share": 0.299,
+   "max_steps_share": 0.0
+  }
+ ],
+ "smoke_parse_failure_share": 0.0,
+ "compliance": {
+  "R0P_V_all": {
+   "F1": 0.0,
+   "F2": 0.218,
+   "F3": 0.1198,
+   "F6": 0.3258
+  },
+  "mean": 0.1659,
+  "max": 0.3258,
+  "limits": {
+   "mean_max": 0.15,
+   "family_max": 0.3
+  },
+  "passed": false,
+  "override": "amendment 10: the check is recorded and does not stop the run (amendment 9 stands for this executor)",
+  "proceed": true
+ },
+ "versions_suite_runtime_prompt": [
+  3,
+  7,
+  5
+ ]
+}

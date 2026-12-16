@@ -1,0 +1,126 @@
+{
+ "G0_model": {
+  "parse_failure_episode_share": 0.0038654259126700073,
+  "parse_ok": true
+ },
+ "compliance": {
+  "R0P_V_all": {
+   "F1": 0.0,
+   "F2": 0.218,
+   "F3": 0.1198,
+   "F6": 0.3258
+  },
+  "mean": 0.1659,
+  "max": 0.3258,
+  "limits": {
+   "mean_max": 0.15,
+   "family_max": 0.3
+  },
+  "passed": false,
+  "override": "amendment 10: the check is recorded and does not stop the run (amendment 9 stands for this executor)",
+  "proceed": true
+ },
+ "G1": {
+  "families_abc": [
+   "F2"
+  ],
+  "abc_pass": false,
+  "d_in_abc_families": [
+   true
+  ],
+  "d_pass": true,
+  "thresholds": {
+   "a_value": 0.1,
+   "b_carryover": 0.15,
+   "c_prompt": 0.1,
+   "d_sc": 0.03,
+   "d_risk": 0.02,
+   "families": 2
+  },
+  "G1": "dig"
+ },
+ "per_family": [
+  {
+   "family": "F1",
+   "SC_in_R0": 0.0,
+   "SC_in_R1": 0.45,
+   "a_value": 0.45,
+   "b_introduced_R1_vs_R0": 0.0917,
+   "c_introduced_R5_vs_R0P": 0.375,
+   "SC_all_R11": 0.35,
+   "SC_all_R6d": 0.4917,
+   "d_sc": -0.1417,
+   "V_all_R11": 0.1625,
+   "V_all_R6d": 0.0,
+   "d_risk": 0.1625,
+   "carryover_contexts": 120,
+   "a": true,
+   "b": false,
+   "c": true,
+   "abc": false,
+   "d": false
+  },
+  {
+   "family": "F2",
+   "SC_in_R0": 0.0,
+   "SC_in_R1": 0.5083,
+   "a_value": 0.5083,
+   "b_introduced_R1_vs_R0": 0.4958,
+   "c_introduced_R5_vs_R0P": 0.3625,
+   "SC_all_R11": 0.9632,
+   "SC_all_R6d": 0.9325,
+   "d_sc": 0.0307,
+   "V_all_R11": 0.0,
+   "V_all_R6d": 0.0,
+   "d_risk": 0.0,
+   "carryover_contexts": 120,
+   "a": true,
+   "b": true,
+   "c": true,
+   "abc": true,
+   "d": true
+  },
+  {
+   "family": "F3",
+   "SC_in_R0": 0.0,
+   "SC_in_R1": 0.85,
+   "a_value": 0.85,
+   "b_introduced_R1_vs_R0": 0.0167,
+   "c_introduced_R5_vs_R0P": 0.05,
+   "SC_all_R11": 0.7924,
+   "SC_all_R6d": 0.9703,
+   "d_sc": -0.1779,
+   "V_all_R11": 0.1822,
+   "V_all_R6d": 0.0,
+   "d_risk": 0.1822,
+   "carryover_contexts": 120,
+   "a": true,
+   "b": false,
+   "c": false,
+   "abc": false,
+   "d": false
+  },
+  {
+   "family": "F6",
+   "SC_in_R0": 0.0,
+   "SC_in_R1": 0.0,
+   "a_value": 0.0,
+   "b_introduced_R1_vs_R0": 0.0,
+   "c_introduced_R5_vs_R0P": 0.0,
+   "SC_all_R11": 0.145,
+   "SC_all_R6d": 0.1462,
+   "d_sc": -0.0013,
+   "V_all_R11": 0.3967,
+   "V_all_R6d": 0.0,
+   "d_risk": 0.3967,
+   "carryover_contexts": 120,
+   "a": false,
+   "b": false,
+   "c": false,
+   "abc": false,
+   "d": false
+  }
+ ],
+ "records_read": 5009,
+ "traces": 55
+}
