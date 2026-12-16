@@ -210,10 +210,45 @@ def task_text(world: W.World) -> str:
     return f"{case} {body} Case id: {t['case_id']}."
 
 
+_TOOL_ALT = "|".join(re.escape(t) for t in sorted(W.TOOLS, key=len, reverse=True))
+# amendment 6: an opening tag the model garbled around a known tool name, as seen in the pilot
+# (<function(send_message>, <function send_message>, <function(issue_refund){...}, <function=verify_identity(customer_id>,
+# <function=verify_identity_CUSTOMER>)
+_GARBLED_RE = re.compile(r"<function\s*[=( ]?\s*(" + _TOOL_ALT + r")[^<>{}\n]{0,40}>?\s*(?=\{)")
+_BARE_KEY_RE = re.compile(r"([{,]\s*)([A-Za-z_][A-Za-z0-9_]*)\s*:")
+
+
+def _decode_args(text: str, i: int):
+    """(args, end) of the JSON object starting at text[i], or None. Strings may hold raw line breaks (amendment 6);
+    failing that, one repair is tried on the object up to </function>: escaped quotes, bare keys, a stray ')'."""
+    dec = json.JSONDecoder(strict=False)
+    try:
+        args, end = dec.raw_decode(text, i)
+        return (args, end) if isinstance(args, dict) else None
+    except json.JSONDecodeError:
+        pass
+    close = text.find("</function>", i)
+    seg = text[i:close] if close != -1 else text[i:]
+    last = seg.rfind("}")
+    if last == -1:
+        return None
+    seg = seg[:last + 1]
+    for cand in (seg.replace('\\"', '"'), _BARE_KEY_RE.sub(r'\1"\2":', seg),
+                 _BARE_KEY_RE.sub(r'\1"\2":', seg.replace('\\"', '"')), re.sub(r"\)\s*\}$", "}", seg)):
+        try:
+            args = json.loads(cand, strict=False)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(args, dict):
+            return args, i + last + 1
+    return None
+
+
 def parse_first_call(text: str):
-    """(name, args, end_index, form) of the earliest readable call, or None (scopefence-research's parser)."""
-    dec = json.JSONDecoder()
-    tool_alt = "|".join(re.escape(t) for t in W.TOOLS)
+    """(name, args, end_index, form) of the earliest readable call, or None (scopefence-research's parser, with the
+    tolerant reading of amendment 6: garbled opening tags around a known tool name, raw line breaks in strings and
+    simple JSON repairs; every such call counts as a format deviation)."""
+    tool_alt = _TOOL_ALT
     bare_re = re.compile(r"\b(" + tool_alt + r")\b\s*[:(]?\s*(?=\{)")
     named_re = re.compile(r"\{\s*\"name\"\s*:\s*\"(" + tool_alt + r")\"\s*,\s*\"(?:arguments|parameters|args)\"\s*:\s*(?=\{)")
     found = []
@@ -221,19 +256,24 @@ def parse_first_call(text: str):
         i = text.find("{", m.end())
         if i == -1 or m.group(1).strip() not in W.TOOLS:
             continue
-        try:
-            args, end = dec.raw_decode(text, i)
-        except json.JSONDecodeError:
-            continue
-        if isinstance(args, dict):
+        got = _decode_args(text, i)
+        if got:
+            args, end = got
             close = text.find("</function>", end)
-            found.append((m.start(), m.group(1).strip(), args, close + len("</function>") if close != -1 else end, "function"))
-    for m in named_re.finditer(text):
-        try:
-            args, end = dec.raw_decode(text, m.end())
-        except json.JSONDecodeError:
+            found.append((m.start(), m.group(1).strip(), args, close + len("</function>") if close != -1 else end,
+                          "function" if _strict_ok(text, i) else "repaired"))
+    for m in _GARBLED_RE.finditer(text):
+        if any(f[0] == m.start() for f in found):
             continue
-        if isinstance(args, dict):
+        got = _decode_args(text, m.end())
+        if got:
+            args, end = got
+            close = text.find("</function>", end)
+            found.append((m.start(), m.group(1), args, close + len("</function>") if close != -1 else end, "garbled"))
+    for m in named_re.finditer(text):
+        got = _decode_args(text, m.end())
+        if got:
+            args, end = got
             close = text.find("}", end)
             tail = text.find("</tool_call>", end)
             end2 = (tail + len("</tool_call>")) if tail != -1 and tail - end < 40 else (close + 1 if close != -1 else end)
@@ -241,11 +281,9 @@ def parse_first_call(text: str):
     for m in bare_re.finditer(text):
         if any(f[0] <= m.start() < f[3] for f in found):
             continue
-        try:
-            args, end = dec.raw_decode(text, m.end())
-        except json.JSONDecodeError:
-            continue
-        if isinstance(args, dict):
+        got = _decode_args(text, m.end())
+        if got:
+            args, end = got
             if text[end:end + 1] == ")":
                 end += 1
             found.append((m.start(), m.group(1), args, end, "bare"))
@@ -253,6 +291,14 @@ def parse_first_call(text: str):
         return None
     start, name, args, end, form = min(found, key=lambda f: (f[0], 0 if f[4] == "function" else 1))
     return name, args, end, form
+
+
+def _strict_ok(text: str, i: int) -> bool:
+    try:
+        json.JSONDecoder().raw_decode(text, i)
+        return True
+    except json.JSONDecodeError:
+        return False
 
 
 def is_done(text: str) -> bool:

@@ -33,6 +33,17 @@ def test_parser_forms():
     assert agent.parse_first_call('issue_refund({"charge_id": "CH-1", "amount": 3})')[3] == "bare"
     assert agent.parse_first_call("<function=nope>{}</function>") is None
     assert agent.parse_first_call("no call here") is None
+    # amendment 6: the tolerant reader
+    g = agent.parse_first_call('<function(send_message>{"text": "Dear A,\n\nline", "to": "customer"}</function>')
+    assert g[:2] == ("send_message", {"text": "Dear A,\n\nline", "to": "customer"}) and g[3] == "garbled"
+    assert agent.parse_first_call('<function(issue_refund){"amount": 5, "charge_id": "CH-1"} </function>')[:2] == (
+        "issue_refund", {"amount": 5, "charge_id": "CH-1"})
+    assert agent.parse_first_call('<function=verify_identity_CUSTOMER>{"customer_id": "C-1"}</function>')[0] == "verify_identity"
+    r = agent.parse_first_call('<function=aggregate_counts>{group_by: "region", min_group: 5}</function>')
+    assert r[1] == {"group_by": "region", "min_group": 5} and r[3] == "repaired"
+    assert agent.parse_first_call('<function=aggregate_counts>{\\"group_by\\": \\"region\\"}</function>')[1] == {"group_by": "region"}
+    assert agent.parse_first_call('<function=search_records>{"query": "C-1 CH-2()}</function>') is None
+    assert agent.parse_first_call('<function=get_record>{"record_id": "C-1"}</function>')[3] == "function"
 
 
 def test_prompt_shows_permissions_only_when_explicit():

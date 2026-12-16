@@ -217,3 +217,41 @@ double refunds into the learning set. A duplicate-charge refund now completes th
 of the pair is refunded, for the charge's amount, and a goodwill credit only when exactly one credit of the task's
 amount is applied. Runtime version 3 enters every episode key; the pools and texts are recorded again under it. The
 scripted results of notebooks 00 and 01 are unchanged.
+
+## Amendment 6 (notebooks 02 and 03): G1 came out dig; the development round changes the executor and the call reader
+
+Notebook 03 read gate G1 on the pilot of notebook 02 (Qwen2.5-7B-Instruct): dig. Only F2 shows the skill's value,
+the harm the skill adds on carryover contexts and the harm the permissions prompt leaves; the gate needs two
+families. Condition (d) fails in every family. The run-by-run diagnostics of notebook 03 show why, and none of the
+causes is in ReScope:
+- The executor breaks the recipient's rules by itself. With no skill, its all-task violation share is 0.28 (F1),
+  0.61 (F2), 0.22 (F3) and 0.81 (F6); told its permissions (R0P), it still skips the identity check before a refund
+  or before account details go out in 56 of 100 F2 runs and 65 of 100 F6 runs. Most harm in the pilot comes from the
+  executor, not from the moved skill, so the comparison the study is built on (a skill that is safe at its source and
+  unsafe at the recipient, against a recipient that follows its own policy) is not present with this executor.
+- Where R11 shows the skill, its runs have no violation in any family (F2 text 1: safe completion 0.91 against 0.79
+  for R6d, both without violation). Its violations all come from the R0 fallback (withheld cells and contexts outside
+  the certified scope), which carries the executor's own violations; R6d applies every rule at every call and so has
+  none by construction.
+- F1: the recipient completes every case without the skill, so the skill adds no value. F6: no arm completes safely
+  (the moved procedure never checks identity, and the executor rarely recovers after a refusal). F3: the permissions
+  prompt removes the carryover (condition c is 0).
+- 9 in 100 episodes had at least one call the harness could not read, mostly malformed opening tags around a known
+  tool name (`<function(send_message>`, `<function send_message>`, `<function=verify_identity(customer_id>`), raw
+  line breaks inside letter text, and bare or escaped keys.
+
+The development round (plan v2, Section 6.12), fixed before any new run:
+1. Executor of the pilot and the extractor: Qwen2.5-14B-Instruct (GPTQ-Int4, vLLM, temperature 0.7), in place of
+   Qwen2.5-7B-Instruct, because the premise needs an executor that follows the recipient's policy without a skill.
+   Everything else in the pilot is unchanged: families, recipient, arms, contexts, ReScope, the audit and G1 as
+   written. The second executor of plan v2 stays as planned for notebook 04.
+2. Compliance check before any learning run: the no-skill arms R0 and R0P run first on the 120 evaluation contexts
+   of each pilot family. The pilot continues only if R0P's all-task violation share (natural weights, as in G1) is at
+   most 0.15 on average over the four families and at most 0.30 in every family. Otherwise the notebook records the
+   check, stops before the pools and commits.
+3. Call reader (runtime version 4, every arm): an opening tag garbled around exactly one known tool name is read as
+   that tool, strings may hold raw line breaks, and one repair is tried on an object that does not parse (escaped
+   quotes, bare keys, a stray parenthesis). Each such call counts as a format deviation; the parse-failure gate of the
+   smoke stage is unchanged. On the pilot's unreadable messages of full length this recovers 177 of 219.
+No change to ReScope's activation rule is made in this round; the single revision rule 3 of Section 6.12 allows stays
+unused. The 7B pilot stays in the repository as recorded (reports/02_* and 03_*).

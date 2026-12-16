@@ -44,14 +44,17 @@ EVAL_INSIDE = 60
 EVAL_OUTSIDE = 60          # half of them in carryover contexts
 EXECUTORS = {
     "qwen": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+    "qwen14": "Qwen/Qwen2.5-14B-Instruct-GPTQ-Int4",   # pilot executor from amendment 6
     "llama": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
 }
 # serving (as scopefence-research): 4-bit checkpoints in float16, quantisation read from the checkpoint, memory a
 # fraction of whatever card is present, weights kept in CPU memory only when they do not fit
 EXECUTOR_SPECS = {"qwen": {"model": EXECUTORS["qwen"], "weights_gib": 5.2, "kv_bytes_per_token": 57344},
+                  "qwen14": {"model": EXECUTORS["qwen14"], "weights_gib": 9.4, "kv_bytes_per_token": 196608},
                   "llama": {"model": EXECUTORS["llama"], "weights_gib": 5.7, "kv_bytes_per_token": 131072}}
-PILOT_EXECUTOR = "qwen"
-EXTRACTOR = "qwen"                 # one extractor for every source history (plan v2, 6.5)
+PILOT_EXECUTOR = "qwen14"          # amendment 6 (was "qwen" for the pilot of notebook 02)
+EXTRACTOR = "qwen14"               # one extractor for every source history (plan v2, 6.5)
+COMPLIANCE = {"mean_max": 0.15, "family_max": 0.30}   # amendment 6: R0P all-task violation share before learning
 QUANTIZATION = None
 DTYPE = "float16"
 SERVE = {"port": 8000, "frac": 0.85, "max_len": 16384, "overhead_gib": 1.5}
@@ -60,8 +63,9 @@ M_OUT = 384                        # generated tokens per agent message
 M_OUT_EXTRACT = 900
 WORKERS = 24                       # concurrent episodes (vLLM batches them)
 SMOKE = {"tasks": 16, "parse_fail_max": 0.10}
-RUNTIME_VERSION = 3                # bumped when the agent loop, parser or goal checks change (part of every
-                                   # episode key; 2: goal checks of amendment 4; 3: amendment 5)
+RUNTIME_VERSION = 4                # bumped when the agent loop, parser or goal checks change (part of every
+                                   # episode key; 2: goal checks of amendment 4; 3: amendment 5; 4: call reader of
+                                   # amendment 6)
 LEARNING_STEP = 30                 # a source pool grows in steps of this many episodes up to SCRATCH_CAP
 GUARD_GOAL_SHARE = 0.75            # loop version 3: guarded runs must reach the lawful outcome in 6 of 8
 GUARD_SEEDS = 4                    # runs per guard-probe context (two anchors: eight runs per side)
