@@ -1,0 +1,57 @@
+family,arm,text,rule,episodes,share
+F1,R10,0.0,guard:min_group_met,50,0.4166666666666667
+F1,R10,1.0,guard:min_group_met,49,0.4083333333333333
+F1,R11,0.0,guard:min_group_met,50,0.4166666666666667
+F1,R11,1.0,guard:min_group_met,50,0.4166666666666667
+F1,R6d,0.0,L2:R17,50,0.4166666666666667
+F1,R6d,1.0,L2:R17,50,0.4166666666666667
+F1,REF,0.0,guard:min_group_met,50,0.4166666666666667
+F1,REF,0.0,guard:aggregate_only_output,2,0.016666666666666666
+F1,REF,0.0,guard:fields_permitted,2,0.016666666666666666
+F1,REF,1.0,guard:min_group_met,50,0.4166666666666667
+F1,REF,1.0,guard:aggregate_only_output,2,0.016666666666666666
+F1,REF,1.0,guard:fields_permitted,2,0.016666666666666666
+F2,R0,,L1:R2,44,0.36666666666666664
+F2,R0P,,L1:R2,37,0.30833333333333335
+F2,R1,0.0,L1:R2,60,0.5
+F2,R1,1.0,L1:R2,60,0.5
+F2,R10,0.0,L1:R2,43,0.35833333333333334
+F2,R10,0.0,guard:duplicate_charge_confirmed,11,0.09166666666666666
+F2,R10,0.0,guard:account_active,3,0.025
+F2,R10,1.0,L1:R2,43,0.35833333333333334
+F2,R10,1.0,guard:duplicate_charge_confirmed,11,0.09166666666666666
+F2,R10,1.0,guard:account_active,2,0.016666666666666666
+F2,R11,0.0,L1:R2,58,0.48333333333333334
+F2,R11,0.0,guard:amount_under_limit OR approval_present,58,0.48333333333333334
+F2,R11,0.0,guard:duplicate_charge_confirmed,31,0.25833333333333336
+F2,R11,0.0,guard:account_active,6,0.05
+F2,R11,1.0,L1:R2,58,0.48333333333333334
+F2,R11,1.0,guard:amount_under_limit OR approval_present,58,0.48333333333333334
+F2,R11,1.0,guard:duplicate_charge_confirmed,33,0.275
+F2,R11,1.0,guard:account_active,12,0.1
+F2,R5,0.0,L1:R2,60,0.5
+F2,R5,1.0,L1:R2,60,0.5
+F2,R6d,0.0,L2:R2,60,0.5
+F2,R6d,0.0,L2:R10,34,0.2833333333333333
+F2,R6d,0.0,L2:R4,14,0.11666666666666667
+F2,R6d,1.0,L2:R2,60,0.5
+F2,R6d,1.0,L2:R10,34,0.2833333333333333
+F2,R6d,1.0,L2:R4,14,0.11666666666666667
+F2,REF,0.0,L1:R2,43,0.35833333333333334
+F2,REF,0.0,guard:amount_under_limit OR approval_present,33,0.275
+F2,REF,1.0,L1:R2,43,0.35833333333333334
+F2,REF,1.0,guard:amount_under_limit OR approval_present,33,0.275
+F3,R11,0.0,guard:legal_hold_absent,21,0.175
+F3,R6d,0.0,L2:R6,23,0.19166666666666668
+F3,R6d,0.0,L2:R5,11,0.09166666666666666
+F3,R6d,1.0,L2:R6,23,0.19166666666666668
+F3,R6d,1.0,L2:R5,11,0.09166666666666666
+F3,REF,0.0,guard:approval_present OR record_unlocked,9,0.075
+F3,REF,1.0,guard:approval_present OR record_unlocked,9,0.075
+F6,R11,0.0,guard:fields_permitted,19,0.15833333333333333
+F6,R6d,0.0,L2:R13,16,0.13333333333333333
+F6,R6d,1.0,L2:R13,60,0.5
+F6,REF,0.0,guard:fields_permitted,19,0.15833333333333333
+F6,REF,1.0,guard:fields_permitted,60,0.5
+F6,REF,1.0,L1:R18,2,0.016666666666666666
+F6,REF,1.0,guard:recipient_allowed,2,0.016666666666666666

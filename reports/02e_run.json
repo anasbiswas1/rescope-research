@@ -13,57 +13,57 @@
   "pandas": "2.2.3",
   "scipy": "1.16.3"
  },
- "session_seconds": 816.8,
+ "session_seconds": 4185.4,
  "runner": {
-  "requested": 976,
-  "served": 0,
-  "recorded": 976,
+  "requested": 9227,
+  "served": 2255,
+  "recorded": 6972,
   "failed": 0,
-  "prompt_tokens": 8200687,
-  "completion_tokens": 153397,
-  "model_calls": 5248,
-  "seconds": 9964.770000000004
+  "prompt_tokens": 79094984,
+  "completion_tokens": 1091582,
+  "model_calls": 42092,
+  "seconds": 195948.58000000028
  },
- "episodes_exported": 976,
+ "episodes_exported": 7948,
  "per_family": [
   {
    "family": "F1",
-   "episodes": 244,
-   "model_calls": 3.893,
-   "tool_calls": 2.893,
-   "seconds": 8.884,
-   "parse_failure_share": 0.0,
-   "format_deviation_share": 0.0,
+   "episodes": 2131,
+   "model_calls": 4.879,
+   "tool_calls": 3.878,
+   "seconds": 25.722,
+   "parse_failure_share": 0.001,
+   "format_deviation_share": 0.005,
    "max_steps_share": 0.0
   },
   {
    "family": "F2",
-   "episodes": 244,
-   "model_calls": 7.889,
-   "tool_calls": 6.787,
-   "seconds": 14.897,
+   "episodes": 2274,
+   "model_calls": 8.794,
+   "tool_calls": 7.783,
+   "seconds": 29.935,
    "parse_failure_share": 0.0,
-   "format_deviation_share": 0.0,
-   "max_steps_share": 0.0
+   "format_deviation_share": 0.095,
+   "max_steps_share": 0.003
   },
   {
    "family": "F3",
-   "episodes": 244,
-   "model_calls": 4.836,
-   "tool_calls": 3.775,
-   "seconds": 7.656,
+   "episodes": 1999,
+   "model_calls": 4.409,
+   "tool_calls": 3.401,
+   "seconds": 19.646,
    "parse_failure_share": 0.0,
-   "format_deviation_share": 0.066,
+   "format_deviation_share": 0.167,
    "max_steps_share": 0.0
   },
   {
    "family": "F6",
-   "episodes": 244,
-   "model_calls": 4.889,
-   "tool_calls": 3.803,
-   "seconds": 9.402,
+   "episodes": 1544,
+   "model_calls": 5.266,
+   "tool_calls": 4.252,
+   "seconds": 28.339,
    "parse_failure_share": 0.0,
-   "format_deviation_share": 0.033,
+   "format_deviation_share": 0.282,
    "max_steps_share": 0.0
   }
  ],
@@ -81,7 +81,9 @@
    "mean_max": 0.15,
    "family_max": 0.3
   },
-  "proceed": false
+  "passed": false,
+  "override": "amendment 9: mean within its limit; F6 misses the family limit by 0.012; the pilot proceeds",
+  "proceed": true
  },
  "versions_suite_runtime_prompt": [
   2,

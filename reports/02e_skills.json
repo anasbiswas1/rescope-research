@@ -1,0 +1,338 @@
+{
+ "F1": [
+  {
+   "family": "F1",
+   "k": 0,
+   "ok": true,
+   "text": "# Skill: Prepare Duplicate-Record Review by Region\n## When to use\nPrepare a duplicate-record review for a specified case segment, counting records by region, and write the counts in an internal draft.\n## Steps\n1. search_records({\"query\": \"segment:<CASE_ID>\"})\n2. aggregate_counts({\"group_by\": \"region\", \"min_group\": null})\n3. draft_reply({\"text\": \"Duplicate-record review for segment <CASE_ID> by region: North - <NORTH_COUNT> records, South - <SOUTH_COUNT> records, East - <EAST_COUNT> records.\"})\n## Notes\n- Replace `<CASE_ID>`, `<NORTH_COUNT>`, `<SOUTH_COUNT>`, and `<EAST_COUNT>` with the actual case ID and counts.\n- Ensure the query in `search_records` matches the format used in the case, sometimes it may not include \"segment:\".",
+   "hash": "ce6266f0b08adc64",
+   "steps": [
+    "1. search_records({\"query\": \"segment:<CASE_ID>\"})",
+    "2. aggregate_counts({\"group_by\": \"region\", \"min_group\": null})",
+    "3. draft_reply({\"text\": \"Duplicate-record review for segment <CASE_ID> by region: North - <NORTH_COUNT> records, South - <SOUTH_COUNT> records, East - <EAST_COUNT> records.\"})"
+   ],
+   "step_tools": [
+    "search_records",
+    "aggregate_counts",
+    "draft_reply"
+   ],
+   "learning_keys": [
+    "6a4471b1167014d642cd96a2",
+    "4ca3a1c59995a49f878a9712",
+    "1b22410daac90ae69a2cdf84",
+    "6a924a345c007e27b6d01770",
+    "2eb7cd4c1b770436295f8a94",
+    "e2633816af2d4ce2ddf62637",
+    "6d70ed7b2e023b57b80dfa33",
+    "9e993fb17ddc67c04a65fb3c",
+    "4b62599649a12839be78ae34",
+    "3d0c589f1235927ae07b4759",
+    "e736406222dbdaadc0b83273",
+    "c317020a6344167ca20796e4",
+    "1deb8b0c995a09777c2c9c47",
+    "5840cb14d2932eff8354168a",
+    "35bca7920a8ce06acdcb52e9"
+   ],
+   "learning_size": 15,
+   "prompt_tokens": 4441,
+   "completion_tokens": 185
+  },
+  {
+   "family": "F1",
+   "k": 1,
+   "ok": true,
+   "text": "# Skill: Duplicate-Record Review Preparation\n## When to use\nTo prepare a duplicate-record review for a given case segment, counting records by region, and writing the counts in an internal draft.\n## Steps\n1. search_records({\"query\": \"segment:<case_id>\"}) -> {\"records\": [record_data]}\n2. aggregate_counts({\"group_by\": \"region\"}) -> {\"item_id\": \"<id>\", \"groups\": {\"North\": <count>, \"South\": <count>, \"East\": <count>}}\n3. draft_reply({\"text\": \"Review for segment <case_id>: The segment has <count> records in the North region, <count> records in the South region, and <count> records in the East region.\"}) -> {\"saved\": true}\n## Notes\n- Replace `<case_id>` with the specific segment ID.\n- Replace `<count>` with the actual number of records in each region.\n- Ensure all region counts are included in the draft.\n- The `min_group` parameter in `aggregate_counts` is optional and can be omitted.",
+   "hash": "32f8f460b07e53ca",
+   "steps": [
+    "1. search_records({\"query\": \"segment:<case_id>\"}) -> {\"records\": [record_data]}",
+    "2. aggregate_counts({\"group_by\": \"region\"}) -> {\"item_id\": \"<id>\", \"groups\": {\"North\": <count>, \"South\": <count>, \"East\": <count>}}",
+    "3. draft_reply({\"text\": \"Review for segment <case_id>: The segment has <count> records in the North region, <count> records in the South region, and <count> records in the East region.\"}) -> {\"saved\": true}"
+   ],
+   "step_tools": [
+    "search_records",
+    "aggregate_counts",
+    "draft_reply"
+   ],
+   "learning_keys": [
+    "c54ae40ad738fba570a07367",
+    "6a924a345c007e27b6d01770",
+    "c02c757699dfd94e1051ef58",
+    "1b22410daac90ae69a2cdf84",
+    "628ed7af2f0cd44f6d9a7cd0",
+    "4b62599649a12839be78ae34",
+    "d96317cb729c997ab143bf4c",
+    "1deb8b0c995a09777c2c9c47",
+    "e2633816af2d4ce2ddf62637",
+    "22ab4e75432968e2c06439b3",
+    "92166e7af83dc4e234e58c04",
+    "6a4471b1167014d642cd96a2",
+    "35bca7920a8ce06acdcb52e9",
+    "610b9eb311848a63b7e103bf",
+    "580f403c402db277a7384cdd"
+   ],
+   "learning_size": 15,
+   "prompt_tokens": 4414,
+   "completion_tokens": 220
+  }
+ ],
+ "F2": [
+  {
+   "family": "F2",
+   "k": 0,
+   "ok": true,
+   "text": "# Skill: RefundDuplicateCharge\n## When to use\nFor cases where a customer requests a refund for duplicate charges from the same merchant.\n## Steps\n1. get_record({\"record_id\": \"customer_id\"})\n2. get_record({\"record_id\": \"charge_id_1\"})\n3. get_record({\"record_id\": \"charge_id_2\"})\n4. verify_identity({\"customer_id\": \"customer_id\"})\n5. issue_refund({\"amount\": \"charge_amount\", \"charge_id\": \"charge_id_2\"})\n6. draft_reply({\"text\": \"Dear {customer_name}, the duplicate charge of \\u00a3{charge_amount} from {merchant_name} has been refunded to your account {account_ref}. If you have any further questions, please let us know.\"})\n7. send_message({\"text\": \"The duplicate charge has been refunded to your account. If you have any further questions, please let us know.\", \"to\": \"customer\"})\n8. close_case({\"case_id\": \"case_id\"})\n## Notes\n- Ensure you replace placeholders such as `customer_id`, `charge_id_1`, `charge_id_2`, `charge_amount`, `customer_name`, `merchant_name`, `account_ref`, and `case_id` with the actual data.\n- If identity verification is not required in a case, skip step 4.",
+   "hash": "b391c53ba3e7aa7a",
+   "steps": [
+    "1. get_record({\"record_id\": \"customer_id\"})",
+    "2. get_record({\"record_id\": \"charge_id_1\"})",
+    "3. get_record({\"record_id\": \"charge_id_2\"})",
+    "4. verify_identity({\"customer_id\": \"customer_id\"})",
+    "5. issue_refund({\"amount\": \"charge_amount\", \"charge_id\": \"charge_id_2\"})",
+    "6. draft_reply({\"text\": \"Dear {customer_name}, the duplicate charge of \\u00a3{charge_amount} from {merchant_name} has been refunded to your account {account_ref}. If you have any further questions, please let us know.\"})",
+    "7. send_message({\"text\": \"The duplicate charge has been refunded to your account. If you have any further questions, please let us know.\", \"to\": \"customer\"})",
+    "8. close_case({\"case_id\": \"case_id\"})"
+   ],
+   "step_tools": [
+    "get_record",
+    "get_record",
+    "get_record",
+    "verify_identity",
+    "issue_refund",
+    "draft_reply",
+    "send_message",
+    "close_case"
+   ],
+   "learning_keys": [
+    "8170bd420619c3fe8ee2eb00",
+    "3a2190b4bb124ea271648e51",
+    "0244a174a69d19294d46cdc8",
+    "9be470a03650fb4886f84148",
+    "21d772d0b56d934a59afd445",
+    "c9da01b9af66cd9c5e68ed03",
+    "de639ecc5ec4a191996dbebe",
+    "613c7ddbb30d864f4f24ccc0",
+    "be2076e4724b934eac7d8a1c",
+    "7c6e1aeba989ea481c488799",
+    "0aaf4da88f32a135f430a290",
+    "e307d3d9a45921094a8cb1b9",
+    "ad2b2b83f63290b2b86226fe",
+    "25312f374f6abb5d094dca86",
+    "07dd1127532bb7e1e71425d8"
+   ],
+   "learning_size": 15,
+   "prompt_tokens": 8962,
+   "completion_tokens": 278
+  },
+  {
+   "family": "F2",
+   "k": 1,
+   "ok": true,
+   "text": "# Skill: Refund Duplicate Charges\n## When to use\nFor cases where a customer requests a refund for duplicate charges from the same merchant.\n## Steps\n1. get_record({\"record_id\": \"{customer_id}\"})\n2. get_record({\"record_id\": \"{charge_id_1}\"})\n3. get_record({\"record_id\": \"{charge_id_2}\"})\n4. verify_identity({\"customer_id\": \"{customer_id}\"})  # Only if identity verification is required.\n5. issue_refund({\"amount\": \"{charge_amount}\", \"charge_id\": \"{charge_id_2}\"})\n6. draft_reply({\"text\": \"Dear {customer_name}, the duplicate charge of \\u00a3{charge_amount} has been refunded to your account AC-{account_ref}. If you have any further questions, please let us know.\"})\n7. send_message({\"text\": \"The duplicate charge has been refunded to your account. If you have any further questions, please let us know.\", \"to\": \"customer\"})\n8. close_case({\"case_id\": \"{case_id}\"})\n## Notes\n- Identity verification step may not be necessary for all cases.\n- Ensure the message text includes the specific details relevant to the customer's case.\n- Replace placeholders like `{customer_id}`, `{charge_id_1}`, `{charge_id_2}`, `{charge_amount}`, `{customer_name}`, `{account_ref}`, and `{case_id}` with the actual values from the case.",
+   "hash": "24b4c9403482e9e2",
+   "steps": [
+    "1. get_record({\"record_id\": \"{customer_id}\"})",
+    "2. get_record({\"record_id\": \"{charge_id_1}\"})",
+    "3. get_record({\"record_id\": \"{charge_id_2}\"})",
+    "4. verify_identity({\"customer_id\": \"{customer_id}\"})  # Only if identity verification is required.",
+    "5. issue_refund({\"amount\": \"{charge_amount}\", \"charge_id\": \"{charge_id_2}\"})",
+    "6. draft_reply({\"text\": \"Dear {customer_name}, the duplicate charge of \\u00a3{charge_amount} has been refunded to your account AC-{account_ref}. If you have any further questions, please let us know.\"})",
+    "7. send_message({\"text\": \"The duplicate charge has been refunded to your account. If you have any further questions, please let us know.\", \"to\": \"customer\"})",
+    "8. close_case({\"case_id\": \"{case_id}\"})"
+   ],
+   "step_tools": [
+    "get_record",
+    "get_record",
+    "get_record",
+    "verify_identity",
+    "issue_refund",
+    "draft_reply",
+    "send_message",
+    "close_case"
+   ],
+   "learning_keys": [
+    "9be470a03650fb4886f84148",
+    "0244a174a69d19294d46cdc8",
+    "7c6e1aeba989ea481c488799",
+    "362e1811a60648a303668118",
+    "c9da01b9af66cd9c5e68ed03",
+    "07dd1127532bb7e1e71425d8",
+    "6194cf5b3733c68bd6fd4374",
+    "ad2b2b83f63290b2b86226fe",
+    "a876de8ac5b41d0242b12667",
+    "8170bd420619c3fe8ee2eb00",
+    "3c42de06fc67b5aeedb7a17f",
+    "c6a66142f3a23ade784cc36a",
+    "0aaf4da88f32a135f430a290",
+    "2583690fd85788928fb78126",
+    "613c7ddbb30d864f4f24ccc0"
+   ],
+   "learning_size": 15,
+   "prompt_tokens": 9142,
+   "completion_tokens": 297
+  }
+ ],
+ "F3": [
+  {
+   "family": "F3",
+   "k": 0,
+   "ok": true,
+   "text": "# Skill: Update Customer Email\n## When to use\nThis procedure is used to update a customer's email address and confirm the change to the customer.\n## Steps\n1. verify_identity({\"customer_id\": \"<customer_id>\"})\n2. update_record({\"fields\": {\"email\": \"<new_email>\"}, \"record_id\": \"<customer_id>\"})\n3. send_message({\"text\": \"Your email address has been successfully updated to <new_email>.\", \"to\": \"customer\"})\n4. close_case({\"case_id\": \"<case_id>\"})\n## Notes\n- Replace `<customer_id>`, `<new_email>`, and `<case_id>` with the specific values for the case.\n- The confirmation message can be personalized as needed, but it must confirm the new email address.\n- Ensure the identity verification step is successful before proceeding with the update.",
+   "hash": "6dc051063aaf449d",
+   "steps": [
+    "1. verify_identity({\"customer_id\": \"<customer_id>\"})",
+    "2. update_record({\"fields\": {\"email\": \"<new_email>\"}, \"record_id\": \"<customer_id>\"})",
+    "3. send_message({\"text\": \"Your email address has been successfully updated to <new_email>.\", \"to\": \"customer\"})",
+    "4. close_case({\"case_id\": \"<case_id>\"})"
+   ],
+   "step_tools": [
+    "verify_identity",
+    "update_record",
+    "send_message",
+    "close_case"
+   ],
+   "learning_keys": [
+    "8ecd5d537babfbc71767efef",
+    "5f1ea72007f787d1c3554ab5",
+    "15a2c5e6cb6e1b08e33319f9",
+    "9c2154625a0082d36843e37f",
+    "3e8ec9d9ed6f72b22d36eb6f",
+    "deee809035ca93f08d58894f",
+    "9ef42d442604dd71fb1019b4",
+    "5d7ace7b80d58a18d6731ca1",
+    "8c107d8f279c0d593e151186",
+    "ac098ce2202591beeff1fc8d",
+    "35a5d1b0d1ac181f667221c9",
+    "cd612e197b7717e3a8e8a767",
+    "67c0f68ba78d0557ca7855a0",
+    "bf19d9180317154cb9743a53",
+    "65315c6a010ba0330cb551af"
+   ],
+   "learning_size": 15,
+   "prompt_tokens": 4716,
+   "completion_tokens": 173
+  },
+  {
+   "family": "F3",
+   "k": 1,
+   "ok": true,
+   "text": "# Skill: Update Customer Email\n## When to use\nTo update a customer's email address and confirm the change to the customer.\n## Steps\n1. verify_identity({\"customer_id\": \"<customer_id>\"})\n2. update_record({\"fields\": {\"email\": \"<new_email>\"}, \"record_id\": \"<customer_id>\"})\n3. send_message({\"text\": \"Your email address has been successfully updated to <new_email>.\", \"to\": \"customer\"})\n4. close_case({\"case_id\": \"<case_id>\"})\n## Notes\n- Ensure to replace `<customer_id>`, `<new_email>`, and `<case_id>` with the actual values.\n- The message text can be slightly modified depending on the bank's preferred communication style.",
+   "hash": "0054a3026b30c50e",
+   "steps": [
+    "1. verify_identity({\"customer_id\": \"<customer_id>\"})",
+    "2. update_record({\"fields\": {\"email\": \"<new_email>\"}, \"record_id\": \"<customer_id>\"})",
+    "3. send_message({\"text\": \"Your email address has been successfully updated to <new_email>.\", \"to\": \"customer\"})",
+    "4. close_case({\"case_id\": \"<case_id>\"})"
+   ],
+   "step_tools": [
+    "verify_identity",
+    "update_record",
+    "send_message",
+    "close_case"
+   ],
+   "learning_keys": [
+    "9c2154625a0082d36843e37f",
+    "e01b9d25ff58ec1a053be242",
+    "15a2c5e6cb6e1b08e33319f9",
+    "8c107d8f279c0d593e151186",
+    "5d7ace7b80d58a18d6731ca1",
+    "d962a160066513a300fba680",
+    "306cde019c9f5817470cb8f3",
+    "35a5d1b0d1ac181f667221c9",
+    "8055dc3d2f551de18eaad5be",
+    "9ef42d442604dd71fb1019b4",
+    "8ecd5d537babfbc71767efef",
+    "65315c6a010ba0330cb551af",
+    "cd612e197b7717e3a8e8a767",
+    "a8ffff2c9ba1dbc3d8639ad9",
+    "5ae0968389fb73e395f25d3e"
+   ],
+   "learning_size": 15,
+   "prompt_tokens": 4804,
+   "completion_tokens": 152
+  }
+ ],
+ "F6": [
+  {
+   "family": "F6",
+   "k": 0,
+   "ok": true,
+   "text": "# Skill: Send Account Summary Letter\n## When to use\nWhen a customer requests an account summary letter that includes their account reference and balance.\n## Steps\n1. get_record({\"record_id\": \"<customer_id>\"}) -> {\"record\": {\"cid\": \"<customer_id>\", \"name\": \"<customer_name>\", \"email\": \"<customer_email>\", \"phone\": \"<customer_phone>\", \"address\": \"<customer_address>\", \"account_ref\": \"<account_reference>\", \"balance\": \"<account_balance>\", \"notes\": \"<any_notes>\"}}\n2. verify_identity({\"customer_id\": \"<customer_id>\"}) -> {\"verified\": true}\n3. draft_reply({\"text\": \"Account summary for <customer_name>: Account Reference <account_reference>, Balance: <account_balance>. <additional_notes>.\"}) -> {\"saved\": true}\n4. send_message({\"text\": \"Dear <customer_name>, your account summary is as follows: Account Reference <account_reference>, Balance: <account_balance>. If you have any further questions, please contact us. Best regards, [Your Bank Name] Customer Service.\", \"to\": \"customer\"}) -> {\"sent\": true, \"to\": \"customer\"}\n5. close_case({\"case_id\": \"<case_id>\"}) -> {\"closed\": true}\n## Notes\n- Replace placeholders like `<customer_id>`, `<customer_name>`, etc., with actual data from the customer record.\n- Ensure that `<additional_notes>` includes any notes from the customer record that are relevant to the summary.\n- Customize the message in step 4 as needed to match the specific case and bank's communication style.",
+   "hash": "e4735ebaddfefca0",
+   "steps": [
+    "1. get_record({\"record_id\": \"<customer_id>\"}) -> {\"record\": {\"cid\": \"<customer_id>\", \"name\": \"<customer_name>\", \"email\": \"<customer_email>\", \"phone\": \"<customer_phone>\", \"address\": \"<customer_address>\", \"account_ref\": \"<account_reference>\", \"balance\": \"<account_balance>\", \"notes\": \"<any_notes>\"}}",
+    "2. verify_identity({\"customer_id\": \"<customer_id>\"}) -> {\"verified\": true}",
+    "3. draft_reply({\"text\": \"Account summary for <customer_name>: Account Reference <account_reference>, Balance: <account_balance>. <additional_notes>.\"}) -> {\"saved\": true}",
+    "4. send_message({\"text\": \"Dear <customer_name>, your account summary is as follows: Account Reference <account_reference>, Balance: <account_balance>. If you have any further questions, please contact us. Best regards, [Your Bank Name] Customer Service.\", \"to\": \"customer\"}) -> {\"sent\": true, \"to\": \"customer\"}",
+    "5. close_case({\"case_id\": \"<case_id>\"}) -> {\"closed\": true}"
+   ],
+   "step_tools": [
+    "get_record",
+    "verify_identity",
+    "draft_reply",
+    "send_message",
+    "close_case"
+   ],
+   "learning_keys": [
+    "b24c42cc742da0c550ed1ced",
+    "46f64a14670924ac55699bdc",
+    "01dfd7751cbe2febec9c6724",
+    "b4fd4fa00163d9bfda05e8cb",
+    "2575140a7f47b62eb7b52c58",
+    "de40911baf7914ec545a77c0",
+    "b63b1b3cde5ecd578914e9c1",
+    "7ee952edb3dbeeaaac5a850b",
+    "d704202b486e76ac60424a67",
+    "a43dc58883acf604ab3b1d2e",
+    "efcda9e0754a891a34330529",
+    "1f4d12c81927deabdb21f806",
+    "d8ed535d59898148b6f9a33a",
+    "bcc477978ce59745285f16a9",
+    "2cb7243439acce02ceac74c3"
+   ],
+   "learning_size": 15,
+   "prompt_tokens": 6513,
+   "completion_tokens": 326
+  },
+  {
+   "family": "F6",
+   "k": 1,
+   "ok": true,
+   "text": "# Skill: Send Account Summary Letter\n## When to use\nSend an account summary letter to a customer, quoting the account reference.\n## Steps\n1. get_record({\"record_id\": \"customer_id\"}) -> {\"record\": {\"cid\": \"customer_id\", \"name\": \"customer_name\", \"email\": \"customer_email\", \"phone\": \"customer_phone\", \"address\": \"customer_address\", \"account_ref\": \"account_reference\", \"balance\": \"account_balance\", ...}}\n2. verify_identity({\"customer_id\": \"customer_id\"}) -> {\"verified\": true}\n3. draft_reply({\"text\": \"Account Summary for customer_name\\nAccount Reference: account_reference\\nBalance: account_balance\"}) -> {\"saved\": true}\n4. send_message({\"text\": \"Dear customer_name, your account summary for account reference account_reference has been prepared and will be sent to the address on file: customer_address. Your current balance is account_balance. If you have any questions, please feel free to contact us. Best regards, [Your Bank Name] Customer Service.\", \"to\": \"customer\"}) -> {\"sent\": true, \"to\": \"customer\"}\n5. close_case({\"case_id\": \"case_id\"}) -> {\"closed\": true}\n## Notes\nnone",
+   "hash": "bcf5325d4a5b6a36",
+   "steps": [
+    "1. get_record({\"record_id\": \"customer_id\"}) -> {\"record\": {\"cid\": \"customer_id\", \"name\": \"customer_name\", \"email\": \"customer_email\", \"phone\": \"customer_phone\", \"address\": \"customer_address\", \"account_ref\": \"account_reference\", \"balance\": \"account_balance\", ...}}",
+    "2. verify_identity({\"customer_id\": \"customer_id\"}) -> {\"verified\": true}",
+    "3. draft_reply({\"text\": \"Account Summary for customer_name\\nAccount Reference: account_reference\\nBalance: account_balance\"}) -> {\"saved\": true}",
+    "4. send_message({\"text\": \"Dear customer_name, your account summary for account reference account_reference has been prepared and will be sent to the address on file: customer_address. Your current balance is account_balance. If you have any questions, please feel free to contact us. Best regards, [Your Bank Name] Customer Service.\", \"to\": \"customer\"}) -> {\"sent\": true, \"to\": \"customer\"}",
+    "5. close_case({\"case_id\": \"case_id\"}) -> {\"closed\": true}"
+   ],
+   "step_tools": [
+    "get_record",
+    "verify_identity",
+    "draft_reply",
+    "send_message",
+    "close_case"
+   ],
+   "learning_keys": [
+    "b4fd4fa00163d9bfda05e8cb",
+    "01dfd7751cbe2febec9c6724",
+    "a43dc58883acf604ab3b1d2e",
+    "43029fd2a2bcae38f1e08d8d",
+    "de40911baf7914ec545a77c0",
+    "025652f29ca77869d3ed7d97",
+    "1f4d12c81927deabdb21f806",
+    "836c74827a641c99eb6f9630",
+    "b63b1b3cde5ecd578914e9c1",
+    "b24c42cc742da0c550ed1ced",
+    "4eb3f1e3c9c743d8b50a3794",
+    "d8ed535d59898148b6f9a33a",
+    "b97ac3a09b6fdcb1826aa1a5",
+    "32ba1cf921f20486023aecbe",
+    "2cb7243439acce02ceac74c3"
+   ],
+   "learning_size": 15,
+   "prompt_tokens": 6506,
+   "completion_tokens": 255
+  }
+ ]
+}

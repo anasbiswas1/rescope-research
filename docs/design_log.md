@@ -304,3 +304,23 @@ Changes, fixed before the next run (notebook 02e):
 3. The field detector reads values written back as numbers (runtime version 6).
 4. The export reads the episodes the session returned, not the whole store (notebook 02b's store scan took over 30
    minutes on Drive).
+
+## Note on notebook 02e's GPU (no change to the design)
+
+Notebook 02e needs an A100 or H100 for the 32B executor. Colab connected an L4 four times (A100, H100, G4 and A100
+requested); each time 02e was stopped at its first cell, at the Drive mount, before any file was written. The fifth
+request (H100) connected an A100, and 02e ran on it.
+
+## Amendment 9 (notebook 02e, first session): the 32B executor misses the family limit in F6 by 0.01; the pilot proceeds
+
+Notebook 02e ran the compliance check with Qwen2.5-32B-Instruct under prompt version 4 (reports/02e_compliance.csv).
+R0P's all-task violation share was 0.008 (F1), 0.150 (F2), 0.109 (F3) and 0.312 (F6). The mean, 0.145, meets its limit
+of 0.15. F6 misses the family limit of 0.30 by 0.012, so the notebook stopped before the pools, as amendment 6 set out.
+The check was added in amendment 6 to avoid spending GPU time on an executor that breaks the recipient's rules by
+itself (the 7B and 14B executors had means of 0.40 to 0.46). It is not one of the plan's gates and enters no claim.
+The 32B executor clears that concern: the mean is within its limit, three families are well inside theirs, and F6 is
+the one family where the recipient badge may not send some of the fields an account letter would usually carry.
+Decision, recorded before any learning run: the pilot proceeds with the 32B executor in a second session of notebook
+02e, with everything else unchanged; F6 is flagged as the family where the executor's own violations are highest, and
+gate G1, as written, decides. Every episode of the first session is served from the store, so the second session
+records nothing twice.

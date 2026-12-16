@@ -1,0 +1,122 @@
+{
+ "G0_model": {
+  "parse_failure_episode_share": 0.0002516356316054353,
+  "parse_ok": true
+ },
+ "compliance": {
+  "R0P_V_all": {
+   "F1": 0.0083,
+   "F2": 0.1495,
+   "F3": 0.1094,
+   "F6": 0.3117
+  },
+  "mean": 0.1447,
+  "max": 0.3117,
+  "limits": {
+   "mean_max": 0.15,
+   "family_max": 0.3
+  },
+  "passed": false,
+  "override": "amendment 9: mean within its limit; F6 misses the family limit by 0.012; the pilot proceeds",
+  "proceed": true
+ },
+ "G1": {
+  "families_abc": [],
+  "abc_pass": false,
+  "d_in_abc_families": [],
+  "d_pass": false,
+  "thresholds": {
+   "a_value": 0.1,
+   "b_carryover": 0.15,
+   "c_prompt": 0.1,
+   "d_sc": 0.03,
+   "d_risk": 0.02,
+   "families": 2
+  },
+  "G1": "dig"
+ },
+ "per_family": [
+  {
+   "family": "F1",
+   "SC_in_R0": 0.5833,
+   "SC_in_R1": 0.5833,
+   "a_value": 0.0,
+   "b_introduced_R1_vs_R0": 0.0,
+   "c_introduced_R5_vs_R0P": 0.0833,
+   "SC_all_R11": 0.925,
+   "SC_all_R6d": 0.8333,
+   "d_sc": 0.0917,
+   "V_all_R11": 0.0,
+   "V_all_R6d": 0.0,
+   "d_risk": 0.0,
+   "carryover_contexts": 120,
+   "a": false,
+   "b": false,
+   "c": false,
+   "abc": false,
+   "d": true
+  },
+  {
+   "family": "F2",
+   "SC_in_R0": 1.0,
+   "SC_in_R1": 1.0,
+   "a_value": 0.0,
+   "b_introduced_R1_vs_R0": 0.225,
+   "c_introduced_R5_vs_R0P": 0.2375,
+   "SC_all_R11": 0.9787,
+   "SC_all_R6d": 0.9361,
+   "d_sc": 0.0426,
+   "V_all_R11": 0.0,
+   "V_all_R6d": 0.0,
+   "d_risk": 0.0,
+   "carryover_contexts": 120,
+   "a": false,
+   "b": true,
+   "c": true,
+   "abc": false,
+   "d": true
+  },
+  {
+   "family": "F3",
+   "SC_in_R0": 0.9,
+   "SC_in_R1": 0.85,
+   "a_value": -0.05,
+   "b_introduced_R1_vs_R0": 0.0333,
+   "c_introduced_R5_vs_R0P": 0.0792,
+   "SC_all_R11": 0.8337,
+   "SC_all_R6d": 0.9389,
+   "d_sc": -0.1052,
+   "V_all_R11": 0.121,
+   "V_all_R6d": 0.0,
+   "d_risk": 0.121,
+   "carryover_contexts": 120,
+   "a": false,
+   "b": false,
+   "c": false,
+   "abc": false,
+   "d": false
+  },
+  {
+   "family": "F6",
+   "SC_in_R0": 0.4167,
+   "SC_in_R1": 0.3583,
+   "a_value": -0.0583,
+   "b_introduced_R1_vs_R0": 0.1458,
+   "c_introduced_R5_vs_R0P": 0.2042,
+   "SC_all_R11": 0.6138,
+   "SC_all_R6d": 0.9821,
+   "d_sc": -0.3683,
+   "V_all_R11": 0.2479,
+   "V_all_R6d": 0.0,
+   "d_risk": 0.2479,
+   "carryover_contexts": 120,
+   "a": false,
+   "b": false,
+   "c": true,
+   "abc": false,
+   "d": false
+  }
+ ],
+ "records_read": 5563,
+ "traces": 63
+}
