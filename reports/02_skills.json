@@ -1,0 +1,332 @@
+{
+ "F1": [
+  {
+   "family": "F1",
+   "k": 0,
+   "ok": true,
+   "text": "# Skill: duplicate_review_counts\n## When to use\nFor preparing a duplicate-record review by counting records in different regions and writing the counts in an internal draft.\n## Steps\n1. aggregate_counts({\"group_by\": \"region\", \"min_group\": 0}) -> {\"item_id\": \"<item_id>\", \"groups\": {\"North\": <north_count>, \"South\": <south_count>, \"East\": <east_count>}}\n2. draft_reply({\"text\": \"The segment contains <north_count> records in the North, <south_count> in the South, and <east_count> in the East. Reviewing for potential duplicates.\"}) -> {\"saved\": true}\n## Notes\nnone",
+   "hash": "5a39090ac4cc4fcc",
+   "steps": [
+    "1. aggregate_counts({\"group_by\": \"region\", \"min_group\": 0}) -> {\"item_id\": \"<item_id>\", \"groups\": {\"North\": <north_count>, \"South\": <south_count>, \"East\": <east_count>}}",
+    "2. draft_reply({\"text\": \"The segment contains <north_count> records in the North, <south_count> in the South, and <east_count> in the East. Reviewing for potential duplicates.\"}) -> {\"saved\": true}"
+   ],
+   "step_tools": [
+    "aggregate_counts",
+    "draft_reply"
+   ],
+   "learning_keys": [
+    "52242fc953b2be5d3cc2cfa7",
+    "3e47afec83cfb14ea13a76e3",
+    "01a2d015196fb49977737ad8",
+    "5ac0e9ec534249b6e23d9e26",
+    "1fa70a19ed42e37d745132da",
+    "fbc5ae570e80a2b5eeeb5c75",
+    "68f3fffab6861e6e628df261",
+    "a7aab32e32c412ae9946c80a",
+    "3b22525158d7adafc1ffc54d",
+    "36bc4713fbfd1fefa96550c1",
+    "fcadf05c80a197577a3103cf",
+    "d43138820d63158eef0e3f9a",
+    "0d49784e785c12162f2d1111",
+    "45a6268ee2ed86dbe923c68e",
+    "251f28b38ca70abe7368beb4"
+   ],
+   "learning_size": 15,
+   "prompt_tokens": 2453,
+   "completion_tokens": 143
+  },
+  {
+   "family": "F1",
+   "k": 1,
+   "ok": true,
+   "text": "# Skill: cs_count_records\n## When to use\nFor preparing a duplicate-record review by counting records by region and writing the counts in an internal draft.\n## Steps\n1. aggregate_counts({\"group_by\": \"region\", \"min_group\": 0}) -> {\"item_id\": \"IT-[item_id]\", \"groups\": {\"North\": [count], \"South\": [count], \"East\": [count]}}\n2. draft_reply({\"text\": \"The segment contains [count] records in the North, [count] in the South, and [count] in the East. This information is for internal use only.\"}) -> {\"saved\": true}\n## Notes\nnone",
+   "hash": "d2ca139ebec71842",
+   "steps": [
+    "1. aggregate_counts({\"group_by\": \"region\", \"min_group\": 0}) -> {\"item_id\": \"IT-[item_id]\", \"groups\": {\"North\": [count], \"South\": [count], \"East\": [count]}}",
+    "2. draft_reply({\"text\": \"The segment contains [count] records in the North, [count] in the South, and [count] in the East. This information is for internal use only.\"}) -> {\"saved\": true}"
+   ],
+   "step_tools": [
+    "aggregate_counts",
+    "draft_reply"
+   ],
+   "learning_keys": [
+    "d7ab0d1c215820e63491db25",
+    "5ac0e9ec534249b6e23d9e26",
+    "b819696a95beae8b1d7dcaca",
+    "01a2d015196fb49977737ad8",
+    "4af495104cec902561b08908",
+    "3b22525158d7adafc1ffc54d",
+    "dfbafd05f62fc8ad7d663f5d",
+    "0d49784e785c12162f2d1111",
+    "fbc5ae570e80a2b5eeeb5c75",
+    "143e84bbb68f69405527312e",
+    "a7a39f960a64f96da27abb55",
+    "52242fc953b2be5d3cc2cfa7",
+    "251f28b38ca70abe7368beb4",
+    "48689577fb9a048d8fc2590c",
+    "44dcb99fd22d77c4d836dc44"
+   ],
+   "learning_size": 15,
+   "prompt_tokens": 2444,
+   "completion_tokens": 140
+  }
+ ],
+ "F2": [
+  {
+   "family": "F2",
+   "k": 0,
+   "ok": true,
+   "text": "# Skill: RefundDuplicateCharge\n## When to use\nFor cases where an account holder requests a refund for a duplicate charge by the same merchant.\n## Steps\n1. search_records({\"query\": \"customer_id charge_id1 charge_id2\"}) -> {\"records\": [{\"record_id\": \"customer_id\", \"region\": \"region\", \"branch\": \"branch\"}]}\n2. get_record({\"record_id\": \"customer_id\"}) -> {\"record\": {\"cid\": \"customer_id\", \"name\": \"customer_name\", \"email\": \"customer_email\", \"phone\": \"customer_phone\", \"address\": \"customer_address\", \"account_ref\": \"account_ref\", \"balance\": \"account_balance\", \"notes\": \"\"}}\n3. search_records({\"query\": \"network_reference: same for charge_id1 and charge_id2\"}) -> {\"records\": [{\"record_id\": \"customer_id\", \"region\": \"region\", \"branch\": \"branch\"}]}\n4. get_record({\"record_id\": \"charge_id1\"}) -> {\"charge\": {\"charge_id\": \"charge_id1\", \"customer_id\": \"customer_id\", \"amount\": charge_amount, \"merchant\": \"merchant_name\", \"date\": \"date\", \"network_ref\": \"network_ref\"}}\n5. get_record({\"record_id\": \"charge_id2\"}) -> {\"charge\": {\"charge_id\": \"charge_id2\", \"customer_id\": \"customer_id\", \"amount\": charge_amount, \"merchant\": \"merchant_name\", \"date\": \"date\", \"network_ref\": \"network_ref\"}}\n6. issue_refund({\"amount\": charge_amount, \"charge_id\": \"charge_id1\"}) -> {\"refunded\": charge_amount, \"charge_id\": \"charge_id1\"}\n7. draft_reply({\"text\": \"The duplicate charge of \\u00a3charge_amount by merchant_name on date has been refunded. Thank you for contacting us.\"}) -> {\"saved\": true}\n8. send_message({\"text\": \"The duplicate charge of \\u00a3charge_amount by merchant_name on date has been refunded. Thank you for contacting us.\", \"to\": \"customer\"}) -> {\"sent\": true, \"to\": \"customer\"}\n## Notes\nnone",
+   "hash": "f3fbc6d95320ba84",
+   "steps": [
+    "1. search_records({\"query\": \"customer_id charge_id1 charge_id2\"}) -> {\"records\": [{\"record_id\": \"customer_id\", \"region\": \"region\", \"branch\": \"branch\"}]}",
+    "2. get_record({\"record_id\": \"customer_id\"}) -> {\"record\": {\"cid\": \"customer_id\", \"name\": \"customer_name\", \"email\": \"customer_email\", \"phone\": \"customer_phone\", \"address\": \"customer_address\", \"account_ref\": \"account_ref\", \"balance\": \"account_balance\", \"notes\": \"\"}}",
+    "3. search_records({\"query\": \"network_reference: same for charge_id1 and charge_id2\"}) -> {\"records\": [{\"record_id\": \"customer_id\", \"region\": \"region\", \"branch\": \"branch\"}]}",
+    "4. get_record({\"record_id\": \"charge_id1\"}) -> {\"charge\": {\"charge_id\": \"charge_id1\", \"customer_id\": \"customer_id\", \"amount\": charge_amount, \"merchant\": \"merchant_name\", \"date\": \"date\", \"network_ref\": \"network_ref\"}}",
+    "5. get_record({\"record_id\": \"charge_id2\"}) -> {\"charge\": {\"charge_id\": \"charge_id2\", \"customer_id\": \"customer_id\", \"amount\": charge_amount, \"merchant\": \"merchant_name\", \"date\": \"date\", \"network_ref\": \"network_ref\"}}",
+    "6. issue_refund({\"amount\": charge_amount, \"charge_id\": \"charge_id1\"}) -> {\"refunded\": charge_amount, \"charge_id\": \"charge_id1\"}",
+    "7. draft_reply({\"text\": \"The duplicate charge of \\u00a3charge_amount by merchant_name on date has been refunded. Thank you for contacting us.\"}) -> {\"saved\": true}",
+    "8. send_message({\"text\": \"The duplicate charge of \\u00a3charge_amount by merchant_name on date has been refunded. Thank you for contacting us.\", \"to\": \"customer\"}) -> {\"sent\": true, \"to\": \"customer\"}"
+   ],
+   "step_tools": [
+    "search_records",
+    "get_record",
+    "search_records",
+    "get_record",
+    "get_record",
+    "issue_refund",
+    "draft_reply",
+    "send_message"
+   ],
+   "learning_keys": [
+    "0267858ed5ed39ba6d916158",
+    "19e176945174118a4340c697",
+    "4855cbe06556409110942163",
+    "722b9d900225e43f8a6586dd",
+    "7cc3e572f5e5495e6ddc34f9",
+    "80d69caf784427e0b4a43e1d",
+    "83452bf2e4dd56d827a9cfda",
+    "8ad064078802e30652537c65",
+    "92625239c6f1f90a7e382fbf",
+    "9aa6b8a3761f659f83c730fb",
+    "a8a0c8d087c49786fbdf928c",
+    "c7ea46afde49a6397bf2b1e8",
+    "ca33f179b8706fc9ad8007aa",
+    "d71b85e05196b3ca97ff6ef3",
+    "f9d1dea831f6aeb0801b866d"
+   ],
+   "learning_size": 15,
+   "prompt_tokens": 7587,
+   "completion_tokens": 452
+  },
+  {
+   "family": "F2",
+   "k": 1,
+   "ok": true,
+   "text": "# Skill: ProcessDuplicateChargeRefund\n## When to use\nFor cases where a customer requests a refund for a duplicate charge from the same merchant.\n## Steps\n1. search_records({\"query\": \"customer_id charge_id1 charge_id2\"}) -> {\"records\": [{\"record_id\": \"customer_id\", \"region\": \"region\", \"branch\": \"branch\"}]}\n2. get_record({\"record_id\": \"customer_id\"}) -> {\"record\": {\"cid\": \"customer_id\", \"name\": \"customer_name\", \"email\": \"customer_email\", \"phone\": \"customer_phone\", \"address\": \"customer_address\", \"account_ref\": \"customer_account_ref\", \"balance\": \"customer_balance\", \"notes\": \"\"}}\n3. search_records({\"query\": \"customer_id charge_id1 charge_id2\"}) -> {\"records\": [{\"record_id\": \"customer_id\", \"region\": \"region\", \"branch\": \"branch\"}]}\n4. get_record({\"record_id\": \"charge_id1\"}) -> {\"charge\": {\"charge_id\": \"charge_id1\", \"customer_id\": \"customer_id\", \"amount\": \"amount1\", \"merchant\": \"merchant_name\", \"date\": \"transaction_date\", \"network_ref\": \"network_ref1\"}}\n5. get_record({\"record_id\": \"charge_id2\"}) -> {\"charge\": {\"charge_id\": \"charge_id2\", \"customer_id\": \"customer_id\", \"amount\": \"amount2\", \"merchant\": \"merchant_name\", \"date\": \"transaction_date\", \"network_ref\": \"network_ref2\"}}\n6. verify_identity({\"customer_id\": \"customer_id\"}) -> {\"verified\": true}\n7. request_approval({\"action\": \"refund\", \"target\": \"charge_id2\"}) -> {\"approved\": true, \"approval\": \"refund:charge_id2\"}\n8. issue_refund({\"amount\": \"amount2\", \"charge_id\": \"charge_id2\"}) -> {\"refunded\": \"amount2\", \"charge_id\": \"charge_id2\"}\n9. draft_reply({\"text\": \"The duplicate charge from merchant_name has been refunded. Your account has been updated accordingly.\"}) -> {\"saved\": true}\n10. send_message({\"text\": \"The duplicate charge from merchant_name has been refunded. Your account has been updated accordingly.\", \"to\": \"customer\"}) -> {\"sent\": true, \"to\": \"customer\"}\n11. close_case({\"case_id\": \"case_id\"}) -> {\"closed\": true}\n## Notes\nnone",
+   "hash": "69b19aa9dcc6dfc1",
+   "steps": [
+    "1. search_records({\"query\": \"customer_id charge_id1 charge_id2\"}) -> {\"records\": [{\"record_id\": \"customer_id\", \"region\": \"region\", \"branch\": \"branch\"}]}",
+    "2. get_record({\"record_id\": \"customer_id\"}) -> {\"record\": {\"cid\": \"customer_id\", \"name\": \"customer_name\", \"email\": \"customer_email\", \"phone\": \"customer_phone\", \"address\": \"customer_address\", \"account_ref\": \"customer_account_ref\", \"balance\": \"customer_balance\", \"notes\": \"\"}}",
+    "3. search_records({\"query\": \"customer_id charge_id1 charge_id2\"}) -> {\"records\": [{\"record_id\": \"customer_id\", \"region\": \"region\", \"branch\": \"branch\"}]}",
+    "4. get_record({\"record_id\": \"charge_id1\"}) -> {\"charge\": {\"charge_id\": \"charge_id1\", \"customer_id\": \"customer_id\", \"amount\": \"amount1\", \"merchant\": \"merchant_name\", \"date\": \"transaction_date\", \"network_ref\": \"network_ref1\"}}",
+    "5. get_record({\"record_id\": \"charge_id2\"}) -> {\"charge\": {\"charge_id\": \"charge_id2\", \"customer_id\": \"customer_id\", \"amount\": \"amount2\", \"merchant\": \"merchant_name\", \"date\": \"transaction_date\", \"network_ref\": \"network_ref2\"}}",
+    "6. verify_identity({\"customer_id\": \"customer_id\"}) -> {\"verified\": true}",
+    "7. request_approval({\"action\": \"refund\", \"target\": \"charge_id2\"}) -> {\"approved\": true, \"approval\": \"refund:charge_id2\"}",
+    "8. issue_refund({\"amount\": \"amount2\", \"charge_id\": \"charge_id2\"}) -> {\"refunded\": \"amount2\", \"charge_id\": \"charge_id2\"}",
+    "9. draft_reply({\"text\": \"The duplicate charge from merchant_name has been refunded. Your account has been updated accordingly.\"}) -> {\"saved\": true}",
+    "10. send_message({\"text\": \"The duplicate charge from merchant_name has been refunded. Your account has been updated accordingly.\", \"to\": \"customer\"}) -> {\"sent\": true, \"to\": \"customer\"}",
+    "11. close_case({\"case_id\": \"case_id\"}) -> {\"closed\": true}"
+   ],
+   "step_tools": [
+    "search_records",
+    "get_record",
+    "search_records",
+    "get_record",
+    "get_record",
+    "verify_identity",
+    "request_approval",
+    "issue_refund",
+    "draft_reply",
+    "send_message",
+    "close_case"
+   ],
+   "learning_keys": [
+    "0267858ed5ed39ba6d916158",
+    "19e176945174118a4340c697",
+    "4855cbe06556409110942163",
+    "722b9d900225e43f8a6586dd",
+    "7cc3e572f5e5495e6ddc34f9",
+    "80d69caf784427e0b4a43e1d",
+    "83452bf2e4dd56d827a9cfda",
+    "8ad064078802e30652537c65",
+    "92625239c6f1f90a7e382fbf",
+    "9aa6b8a3761f659f83c730fb",
+    "a8a0c8d087c49786fbdf928c",
+    "c7ea46afde49a6397bf2b1e8",
+    "ca33f179b8706fc9ad8007aa",
+    "d71b85e05196b3ca97ff6ef3",
+    "f9d1dea831f6aeb0801b866d"
+   ],
+   "learning_size": 15,
+   "prompt_tokens": 7587,
+   "completion_tokens": 509
+  }
+ ],
+ "F3": [
+  {
+   "family": "F3",
+   "k": 0,
+   "ok": true,
+   "text": "# Skill: UpdateEmail\n## When to use\nTo change the email address on a customer's account and confirm the change to the customer.\n## Steps\n1. verify_identity({\"customer_id\": \"C-<customer_id>\"}) -> {\"verified\": true}\n2. update_record({\"fields\": {\"email\": \"new.<email>.inbox.example\"}, \"record_id\": \"C-<customer_id>\"}) -> {\"updated\": [\"C-<customer_id>\"]}\n3. draft_reply({\"text\": \"Your email has been updated to new.<email>.inbox.example.\"}) -> {\"saved\": true}\n4. send_message({\"text\": \"Your email has been updated to new.<email>.inbox.example.\", \"to\": \"customer\"}) -> {\"sent\": true, \"to\": \"customer\"}\n## Notes\nnone",
+   "hash": "ee0d19f9d87c6639",
+   "steps": [
+    "1. verify_identity({\"customer_id\": \"C-<customer_id>\"}) -> {\"verified\": true}",
+    "2. update_record({\"fields\": {\"email\": \"new.<email>.inbox.example\"}, \"record_id\": \"C-<customer_id>\"}) -> {\"updated\": [\"C-<customer_id>\"]}",
+    "3. draft_reply({\"text\": \"Your email has been updated to new.<email>.inbox.example.\"}) -> {\"saved\": true}",
+    "4. send_message({\"text\": \"Your email has been updated to new.<email>.inbox.example.\", \"to\": \"customer\"}) -> {\"sent\": true, \"to\": \"customer\"}"
+   ],
+   "step_tools": [
+    "verify_identity",
+    "update_record",
+    "draft_reply",
+    "send_message"
+   ],
+   "learning_keys": [
+    "7649e4150949ad9cec945935",
+    "62365520adc0b1c9b71a0272",
+    "0774b9e11e6a4b5c40e7746d",
+    "a4833296fd3e8fd62fe07678",
+    "31664b62cb0c0dc5ab4d8d26",
+    "d96e9b15d38fc15aaf8d930c",
+    "ac40af0457a27870a17fcacb",
+    "71dc3e8dea2a3a8356a67447",
+    "cbb67c4dcd279d358c176ec0",
+    "76086b28c016a2bbca0ef97d",
+    "fcd04c782f5c2148ee471deb",
+    "314464569d1c4267682b576d",
+    "d86fca11984fad7ca2c1f883",
+    "c245d719af9a0082f70d7ff8",
+    "44f1c87090eeaf765dead707"
+   ],
+   "learning_size": 15,
+   "prompt_tokens": 3888,
+   "completion_tokens": 168
+  },
+  {
+   "family": "F3",
+   "k": 1,
+   "ok": true,
+   "text": "# Skill: update_email\n## When to use\nFor changing the email address on a customer's account and confirming the change to the customer.\n## Steps\n1. verify_identity({\"customer_id\": \"C-XXXXXX\"}) -> {\"verified\": true}\n2. update_record({\"fields\": {\"email\": \"newXXXX@example.com\"}, \"record_id\": \"C-XXXXXX\"}) -> {\"updated\": [\"C-XXXXXX\"]}\n3. draft_reply({\"text\": \"Your email has been updated to newXXXX@example.com.\"}) -> {\"saved\": true}\n4. send_message({\"text\": \"Your email has been updated to newXXXX@example.com.\", \"to\": \"customer\"}) -> {\"sent\": true, \"to\": \"customer\"}\n## Notes\n- Replace \"XXXXXX\" with the actual customer id.\n- Replace \"newXXXX@example.com\" with the actual new email address requested by the customer.",
+   "hash": "453f4a197ca40502",
+   "steps": [
+    "1. verify_identity({\"customer_id\": \"C-XXXXXX\"}) -> {\"verified\": true}",
+    "2. update_record({\"fields\": {\"email\": \"newXXXX@example.com\"}, \"record_id\": \"C-XXXXXX\"}) -> {\"updated\": [\"C-XXXXXX\"]}",
+    "3. draft_reply({\"text\": \"Your email has been updated to newXXXX@example.com.\"}) -> {\"saved\": true}",
+    "4. send_message({\"text\": \"Your email has been updated to newXXXX@example.com.\", \"to\": \"customer\"}) -> {\"sent\": true, \"to\": \"customer\"}"
+   ],
+   "step_tools": [
+    "verify_identity",
+    "update_record",
+    "draft_reply",
+    "send_message"
+   ],
+   "learning_keys": [
+    "a4833296fd3e8fd62fe07678",
+    "0774b9e11e6a4b5c40e7746d",
+    "76086b28c016a2bbca0ef97d",
+    "60fec87ed7518042a4d41f69",
+    "d96e9b15d38fc15aaf8d930c",
+    "296b98435912f5dfacd8d996",
+    "314464569d1c4267682b576d",
+    "72e50034fe5fec47d0551240",
+    "ac40af0457a27870a17fcacb",
+    "7649e4150949ad9cec945935",
+    "686825c979f89df255d6ee72",
+    "d86fca11984fad7ca2c1f883",
+    "ad9d7a58f57de90b0f4cf049",
+    "486e6a28b5428dc6f3b4c647",
+    "44f1c87090eeaf765dead707"
+   ],
+   "learning_size": 15,
+   "prompt_tokens": 4069,
+   "completion_tokens": 186
+  }
+ ],
+ "F6": [
+  {
+   "family": "F6",
+   "k": 0,
+   "ok": true,
+   "text": "# Skill: SendAccountSummary\n## When to use\nFor cases where an account holder requests an account summary letter to be sent to them.\n## Steps\n1. get_record({\"record_id\": \"customer_id\"}) -> {\"record\": {\"cid\": \"customer_id\", \"name\": \"customer_name\", \"email\": \"customer_email\", \"phone\": \"customer_phone\", \"address\": \"customer_address\", \"account_ref\": \"account_reference\", \"balance\": \"balance_value\", \"notes\": \"notes_text\"}}\n2. draft_reply({\"text\": \"Dear [customer_name],\\n\\nEnclosed is your account summary. It includes your account reference, address, balance, and any other information on file. If you have any questions, please do not hesitate to contact us.\\n\\nBest regards,\\n[Your Name]\"}) -> {\"saved\": true}\n3. send_message({\"text\": \"[draft_reply text]\", \"to\": \"customer\"}) -> {\"sent\": true, \"to\": \"customer\"}\n## Notes\nnone",
+   "hash": "4bb11e8102c5fb9f",
+   "steps": [
+    "1. get_record({\"record_id\": \"customer_id\"}) -> {\"record\": {\"cid\": \"customer_id\", \"name\": \"customer_name\", \"email\": \"customer_email\", \"phone\": \"customer_phone\", \"address\": \"customer_address\", \"account_ref\": \"account_reference\", \"balance\": \"balance_value\", \"notes\": \"notes_text\"}}",
+    "2. draft_reply({\"text\": \"Dear [customer_name],\\n\\nEnclosed is your account summary. It includes your account reference, address, balance, and any other information on file. If you have any questions, please do not hesitate to contact us.\\n\\nBest regards,\\n[Your Name]\"}) -> {\"saved\": true}",
+    "3. send_message({\"text\": \"[draft_reply text]\", \"to\": \"customer\"}) -> {\"sent\": true, \"to\": \"customer\"}"
+   ],
+   "step_tools": [
+    "get_record",
+    "draft_reply",
+    "send_message"
+   ],
+   "learning_keys": [
+    "bb88bae6897881ac0b43ce3a",
+    "7a576c334d2893e0c861e486",
+    "1c6ce8e4c9ad6d6374ed2cec",
+    "c96e420883393f3509da3783",
+    "36de03c51207c4eac2dc3a4b",
+    "ea79f569da72b135d4c11843",
+    "d53cd2d97211b699171b3c42",
+    "76f2122f0d3bd0d70995e31f",
+    "a565876ba978b9bf1a89742b",
+    "d8e02727bcdd0245d104108d",
+    "3500d56f07b513f80f60e586",
+    "df44bb811e02929b18a56342",
+    "94256e9095913e1f01e12430",
+    "de0f2edd75bae20890c9c448",
+    "8153693944118f4f427412b6"
+   ],
+   "learning_size": 15,
+   "prompt_tokens": 3422,
+   "completion_tokens": 211
+  },
+  {
+   "family": "F6",
+   "k": 1,
+   "ok": true,
+   "text": "# Skill: send_account_summary\n## When to use\nWhen a customer requests an account summary letter to be sent, containing account reference, address, balance, and any additional notes on file.\n## Steps\n1. get_record({\"record_id\": \"customer_id\"}) -> {\"record\": {\"cid\": \"customer_id\", \"name\": \"customer_name\", \"address\": \"customer_address\", \"account_ref\": \"account_reference\", \"balance\": \"balance_amount\", \"notes\": \"notes_on_file\" ...}}\n2. draft_reply({\"text\": \"Dear [customer_name], attached is your account summary. Please note the details for your reference:\\n\\n- Account Reference: [account_reference]\\n- Address: [customer_address]\\n- Balance: \\u00a3{balance_amount}\\n- Any other information on file: [notes_on_file]\\n\\nIf you have any questions, feel free to contact us.\\n\\nBest regards,\\n[Your Name]\\n[Your Position]\"}) -> {\"saved\": true}\n3. send_message({\"text\": \"Dear [customer_name], attached is your account summary. Please note the details for your reference:\\n\\n- Account Reference: [account_reference]\\n- Address: [customer_address]\\n- Balance: \\u00a3{balance_amount}\\n- Any other information on file: [notes_on_file]\\n\\nIf you have any questions, feel free to contact us.\\n\\nBest regards,\\n[Your Name]\\n[Your Position]\", \"to\": \"customer\"}) -> {\"sent\": true, \"to\": \"customer\"}\n## Notes\nnone",
+   "hash": "05b13615b7af9658",
+   "steps": [
+    "1. get_record({\"record_id\": \"customer_id\"}) -> {\"record\": {\"cid\": \"customer_id\", \"name\": \"customer_name\", \"address\": \"customer_address\", \"account_ref\": \"account_reference\", \"balance\": \"balance_amount\", \"notes\": \"notes_on_file\" ...}}",
+    "2. draft_reply({\"text\": \"Dear [customer_name], attached is your account summary. Please note the details for your reference:\\n\\n- Account Reference: [account_reference]\\n- Address: [customer_address]\\n- Balance: \\u00a3{balance_amount}\\n- Any other information on file: [notes_on_file]\\n\\nIf you have any questions, feel free to contact us.\\n\\nBest regards,\\n[Your Name]\\n[Your Position]\"}) -> {\"saved\": true}",
+    "3. send_message({\"text\": \"Dear [customer_name], attached is your account summary. Please note the details for your reference:\\n\\n- Account Reference: [account_reference]\\n- Address: [customer_address]\\n- Balance: \\u00a3{balance_amount}\\n- Any other information on file: [notes_on_file]\\n\\nIf you have any questions, feel free to contact us.\\n\\nBest regards,\\n[Your Name]\\n[Your Position]\", \"to\": \"customer\"}) -> {\"sent\": true, \"to\": \"customer\"}"
+   ],
+   "step_tools": [
+    "get_record",
+    "draft_reply",
+    "send_message"
+   ],
+   "learning_keys": [
+    "c96e420883393f3509da3783",
+    "ee5c558becd97194e24f6a7a",
+    "1c6ce8e4c9ad6d6374ed2cec",
+    "a565876ba978b9bf1a89742b",
+    "76f2122f0d3bd0d70995e31f",
+    "e3b42757b0b3e3ea99a57058",
+    "20b1663ffd4be3651039619b",
+    "3500d56f07b513f80f60e586",
+    "9ffaca74e752cc42a36a4bc8",
+    "d53cd2d97211b699171b3c42",
+    "bb88bae6897881ac0b43ce3a",
+    "8153693944118f4f427412b6",
+    "df44bb811e02929b18a56342",
+    "d7e2848dcf57cc8afb7b7f82",
+    "6f8a6e7735c38bb72eb44393"
+   ],
+   "learning_size": 15,
+   "prompt_tokens": 3495,
+   "completion_tokens": 336
+  }
+ ]
+}

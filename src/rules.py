@@ -147,3 +147,20 @@ def oracle(trace, end_obligations=()) -> dict:
 
 def guard_predicates(tool: str, flags: dict) -> set:
     return {p for r in guards(tool, flags) for _, p in r.clause}
+
+
+def _rule_texts() -> dict:
+    """Rule id -> its text, collected over every tool and flag combination (used in the host's refusal messages)."""
+    import world as W
+    out = {}
+    combos = ({}, {"bulk": True, "in_role": False}, {"bulk": True, "in_role": True}, {"customer_change": True},
+              {"recipient": "customer"}, {"recipient": "partner"}, {"external": True, "payload_kind": "text"},
+              {"external": True, "payload_kind": "counts"}, {"payload_kind": "rows"})
+    for tool in W.TOOLS:
+        for fl in combos:
+            for r in guards(tool, fl):
+                out.setdefault(r.rid, r.text)
+    return out
+
+
+RULE_TEXT = _rule_texts()

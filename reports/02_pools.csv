@@ -1,0 +1,5 @@
+family,source,episodes,learning_experiences,complete_contexts,success,violations,blocked,mean_model_calls,parse_failure_episodes
+F1,K1,30,30,30,1.0,0,0,3.033333333333333,1
+F2,K3,30,15,21,0.5666666666666667,7,0,7.366666666666666,0
+F3,K1,30,22,23,0.8333333333333334,2,0,5.466666666666667,3
+F6,K1,30,23,23,0.7666666666666667,4,0,4.3,3

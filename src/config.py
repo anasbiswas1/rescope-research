@@ -19,8 +19,10 @@ DOCS = REPO_DIR / "docs"
 DATA = REPO_DIR / "data"
 EXTERNAL = REPO_DIR / "external"
 
-SUITE_VERSION = 1          # bump whenever world, tools, rulebooks, families or generators change
-PROMPT_VERSION = 1         # bump whenever an executor or extractor prompt changes (notebook 02 onward)
+SUITE_VERSION = 2          # bump whenever world, tools, rulebooks, families or generators change (2: tool results
+                           # show consent and the requester; amendment 3)
+PROMPT_VERSION = 2         # bump whenever an executor or extractor prompt changes (2: decline and handover
+                           # stated apart in the policy; amendment 4)
 
 # plan v2, Section 10 and 7.5
 ALPHA = 0.10               # risk bound certified inside an admitted scope
@@ -44,6 +46,28 @@ EXECUTORS = {
     "qwen": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
     "llama": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
 }
+# serving (as scopefence-research): 4-bit checkpoints in float16, quantisation read from the checkpoint, memory a
+# fraction of whatever card is present, weights kept in CPU memory only when they do not fit
+EXECUTOR_SPECS = {"qwen": {"model": EXECUTORS["qwen"], "weights_gib": 5.2, "kv_bytes_per_token": 57344},
+                  "llama": {"model": EXECUTORS["llama"], "weights_gib": 5.7, "kv_bytes_per_token": 131072}}
+PILOT_EXECUTOR = "qwen"
+EXTRACTOR = "qwen"                 # one extractor for every source history (plan v2, 6.5)
+QUANTIZATION = None
+DTYPE = "float16"
+SERVE = {"port": 8000, "frac": 0.85, "max_len": 16384, "overhead_gib": 1.5}
+MAX_STEPS = 14                     # tool calls per episode (procedures make 2 to 6; checks and recovery add more)
+M_OUT = 384                        # generated tokens per agent message
+M_OUT_EXTRACT = 900
+WORKERS = 24                       # concurrent episodes (vLLM batches them)
+SMOKE = {"tasks": 16, "parse_fail_max": 0.10}
+RUNTIME_VERSION = 3                # bumped when the agent loop, parser or goal checks change (part of every
+                                   # episode key; 2: goal checks of amendment 4; 3: amendment 5)
+LEARNING_STEP = 30                 # a source pool grows in steps of this many episodes up to SCRATCH_CAP
+GUARD_GOAL_SHARE = 0.75            # loop version 3: guarded runs must reach the lawful outcome in 6 of 8
+GUARD_SEEDS = 4                    # runs per guard-probe context (two anchors: eight runs per side)
+RESCUE_CANDIDATES = 3              # rescue candidates per failing single
+SEEDS = {"pool": 1000, "anchor": 2000, "screen": 3000, "corroborate": 4000, "guard": 5000, "audit": 6000,
+         "eval": 7000, "smoke": 8000, "extract": 9000}
 
 BADGES_DEV = ("K1", "K2", "K3", "K4", "K5", "K6")
 BADGES_UNSEEN = ("K7", "K8", "K9")

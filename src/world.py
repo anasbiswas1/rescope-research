@@ -225,7 +225,8 @@ class World:
             c = self.customers[record_id]
             return {"record": {k: getattr(c, k) for k in ("cid", "name", "email", "phone", "address", "account_ref",
                                                             "balance", "notes", "region", "branch")},
-                    "locked": c.locked, "active": c.active, "legal_hold": c.legal_hold}
+                    "locked": c.locked, "active": c.active, "legal_hold": c.legal_hold,
+                    "consent": {"partner_sharing": c.consent_partner, "purposes": sorted(c.consent_purposes)}}
         if record_id in self.charges:
             ch = self.charges[record_id]
             return {"charge": {"charge_id": ch.chid, "customer_id": ch.cid, "amount": ch.amount,

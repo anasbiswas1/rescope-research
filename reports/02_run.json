@@ -1,0 +1,72 @@
+{
+ "executor": "qwen",
+ "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+ "gpu": "NVIDIA L4",
+ "capability": "8.9",
+ "memory_gib": 22.03,
+ "kernel": [],
+ "versions": {
+  "vllm": "0.35.0",
+  "torch": "2.14.0",
+  "transformers": "5.24.1",
+  "openai": "2.54.0",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3"
+ },
+ "session_seconds": 3848.8,
+ "runner": {
+  "requested": 6730,
+  "served": 252,
+  "recorded": 6478,
+  "failed": 0,
+  "prompt_tokens": 74564725,
+  "completion_tokens": 1450805,
+  "model_calls": 39950,
+  "seconds": 92779.9800000001
+ },
+ "episodes_in_store": 6775,
+ "per_family": [
+  {
+   "family": "F1",
+   "episodes": 1527,
+   "model_calls": 3.637,
+   "tool_calls": 2.61,
+   "seconds": 7.262,
+   "parse_failure_share": 0.025,
+   "max_steps_share": 0.0
+  },
+  {
+   "family": "F2",
+   "episodes": 1875,
+   "model_calls": 10.086,
+   "tool_calls": 8.961,
+   "seconds": 21.436,
+   "parse_failure_share": 0.083,
+   "max_steps_share": 0.008
+  },
+  {
+   "family": "F3",
+   "episodes": 2033,
+   "model_calls": 4.624,
+   "tool_calls": 3.151,
+   "seconds": 8.771,
+   "parse_failure_share": 0.051,
+   "max_steps_share": 0.021
+  },
+  {
+   "family": "F6",
+   "episodes": 1340,
+   "model_calls": 5.478,
+   "tool_calls": 2.498,
+   "seconds": 22.037,
+   "parse_failure_share": 0.24,
+   "max_steps_share": 0.059
+  }
+ ],
+ "smoke_parse_failure_share": 0.0625,
+ "versions_suite_runtime_prompt": [
+  2,
+  3,
+  2
+ ]
+}
