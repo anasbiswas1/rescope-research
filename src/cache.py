@@ -87,6 +87,7 @@ class Runner:
         self.counts = {"requested": 0, "served": 0, "recorded": 0, "failed": 0, "prompt_tokens": 0,
                        "completion_tokens": 0, "model_calls": 0, "seconds": 0.0}
         self._inflight: dict[str, threading.Event] = {}
+        self.seen: set[str] = set()     # keys returned in this session (an export reads only these, not the store)
 
     def key(self, job: Job) -> str:
         return agent.episode_key(self.executor, F.FAMILIES[job.fid], job.bid, job.raw_dict, job.seed, job.skill,
@@ -99,6 +100,7 @@ class Runner:
             rec = load(key)
             if rec is not None:
                 self.counts["served"] += 1
+                self.seen.add(key)
                 return {**rec, "_served": True}
             ev = self._inflight.get(key)
             owner = ev is None
@@ -111,6 +113,7 @@ class Runner:
                 raise RuntimeError(f"episode {key} was not recorded by the thread that owned it")
             with self.lock:
                 self.counts["served"] += 1
+                self.seen.add(key)
             return {**rec, "_served": True}
         try:
             rec = agent.run_episode(self.client, self.executor, F.FAMILIES[job.fid], job.bid, job.raw_dict, job.seed,
@@ -119,6 +122,7 @@ class Runner:
             save(rec)
             with self.lock:
                 self.counts["recorded"] += 1
+                self.seen.add(key)
                 for k in ("prompt_tokens", "completion_tokens", "model_calls", "seconds"):
                     self.counts[k] += rec[k]
             return {**rec, "_served": False}

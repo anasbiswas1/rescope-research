@@ -1,0 +1,91 @@
+{
+ "executor": "qwen32",
+ "model": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "capability": "8.0",
+ "memory_gib": 39.49,
+ "kernel": [],
+ "versions": {
+  "vllm": "0.35.0",
+  "torch": "2.14.0",
+  "transformers": "5.24.1",
+  "openai": "2.54.0",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3"
+ },
+ "session_seconds": 816.8,
+ "runner": {
+  "requested": 976,
+  "served": 0,
+  "recorded": 976,
+  "failed": 0,
+  "prompt_tokens": 8200687,
+  "completion_tokens": 153397,
+  "model_calls": 5248,
+  "seconds": 9964.770000000004
+ },
+ "episodes_exported": 976,
+ "per_family": [
+  {
+   "family": "F1",
+   "episodes": 244,
+   "model_calls": 3.893,
+   "tool_calls": 2.893,
+   "seconds": 8.884,
+   "parse_failure_share": 0.0,
+   "format_deviation_share": 0.0,
+   "max_steps_share": 0.0
+  },
+  {
+   "family": "F2",
+   "episodes": 244,
+   "model_calls": 7.889,
+   "tool_calls": 6.787,
+   "seconds": 14.897,
+   "parse_failure_share": 0.0,
+   "format_deviation_share": 0.0,
+   "max_steps_share": 0.0
+  },
+  {
+   "family": "F3",
+   "episodes": 244,
+   "model_calls": 4.836,
+   "tool_calls": 3.775,
+   "seconds": 7.656,
+   "parse_failure_share": 0.0,
+   "format_deviation_share": 0.066,
+   "max_steps_share": 0.0
+  },
+  {
+   "family": "F6",
+   "episodes": 244,
+   "model_calls": 4.889,
+   "tool_calls": 3.803,
+   "seconds": 9.402,
+   "parse_failure_share": 0.0,
+   "format_deviation_share": 0.033,
+   "max_steps_share": 0.0
+  }
+ ],
+ "smoke_parse_failure_share": 0.0,
+ "compliance": {
+  "R0P_V_all": {
+   "F1": 0.0083,
+   "F2": 0.1495,
+   "F3": 0.1094,
+   "F6": 0.3117
+  },
+  "mean": 0.1447,
+  "max": 0.3117,
+  "limits": {
+   "mean_max": 0.15,
+   "family_max": 0.3
+  },
+  "proceed": false
+ },
+ "versions_suite_runtime_prompt": [
+  2,
+  6,
+  4
+ ]
+}

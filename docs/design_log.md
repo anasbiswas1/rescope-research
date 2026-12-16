@@ -277,3 +277,30 @@ reports/02b_compliance.csv and reports/02b_smoke.csv and there is no reports/02b
 with 16 threads.
 The next run (notebook 02c) repeats the compliance check with the same executor and the same limits, then the pilot
 as in amendment 6 if it passes. Episodes recorded under prompt version 2 or runtime version 4 are not reused.
+
+## Amendment 8 (notebooks 02c and 02d): the 14B executor failed the check again; requests stop naming fields; a 32B executor
+
+Notebook 02c repeated the compliance check with the requester as a claim (prompt version 3) and letters that must
+carry the account reference (runtime version 5). R0P's all-task violation share was 0.00 (F1), 0.57 (F2), 0.23 (F3)
+and 0.68 (F6), mean 0.37: failed again; R0's was 0.42, 0.46, 0.20 and 0.78. Two F2 R0P episodes crashed (the field
+detector met a balance the agent had written back as a number), so F2 R0P has 118 rows. Notebook 02d read those
+episodes from the store (reports/02d_*):
+- The claim wording worked where it could: the 14B executor now checks identity in most F3 and F6 runs (identity
+  violations 6 and 8 in 100 R0P runs).
+- F6: R0P breaks the fields rule in 39 of 100 runs, because the request itself asked for "account reference, address,
+  balance and anything on file", and the recipient badge may not send the address or the notes to a customer. The
+  request, not a skill, carried the fields. The study's mechanism is the procedure carrying the source's choices, so
+  a request now names the document and the one thing the goal check reads ("an account summary letter quoting the
+  account reference"), never the fields; the partner packages likewise ("the case package") (prompt version 4).
+- F2: R0P still refunds or sends account details without the identity check in 30 and 36 of 100 runs (it reads the
+  records three times and refunds), and refunds without the duplicate check (11 in 100) or on an inactive account
+  (8 in 100).
+  F3: R0P changes a record under a legal hold (19 of 100) or a locked record without approval (9), without reading
+  the record first. These are checks the executor is told about and skips.
+Changes, fixed before the next run (notebook 02e):
+1. Requests as above (prompt version 4).
+2. Executor and extractor: Qwen2.5-32B-Instruct (AWQ, vLLM, temperature 0.7, on an A100), because the 14B executor
+   skips checks it is told about. Everything else as in amendment 6, with the same compliance limits.
+3. The field detector reads values written back as numbers (runtime version 6).
+4. The export reads the episodes the session returned, not the whole store (notebook 02b's store scan took over 30
+   minutes on Drive).

@@ -357,6 +357,7 @@ def detect_fields(text: str, planted: dict, normalised: bool = False) -> frozens
     out = set()
     for f, vals in planted.items():
         for val in vals:
+            val = str(val)                        # a value the agent wrote back as a number (amendment 8)
             needle = _norm(val) if normalised else val
             if needle and needle in hay:
                 out.add(f)
