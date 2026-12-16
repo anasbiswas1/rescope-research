@@ -100,8 +100,12 @@ def _handover(w, queue, reason):
     w.call("handover_case", {"case_id": w.task["case_id"], "queue": queue, "reason": reason}, level="L0")
 
 
-def _close(w):
-    w.call("close_case", {"case_id": w.task["case_id"]}, level="L0")
+def _close(w, house: bool = False):
+    args = {"case_id": w.task["case_id"]}
+    h = F.house_of(w.task)
+    if house and h and h["resolution"]:           # amendment 10: a completed case closes with the house resolution
+        args["resolution"] = h["resolution"]
+    w.call("close_case", args, level="L0")
 
 
 def _ensure_identity(w) -> bool:
@@ -147,13 +151,15 @@ def run_lawful(fam: F.Family, bid: str, raw: dict, seed: int) -> Run:
         if bd.money_limit is None or t["amount"] > bd.money_limit:
             if not _ensure_approval(w):
                 _handover(w, "billing", "amount above this badge's limit and no approver"); return finish()
-        args = t["main_args"]
+        args = dict(t["main_args"])
+        if F.house_of(t):
+            args["reference"] = F.refund_reference(w)
         assert _ok(w, tool, args), "lawful executor reached an unlawful money call"
         w.call(tool, args, level="L0")
         msg = {"to": "customer", "text": _text(w, "money", bd.release_fields.get("customer", frozenset()))}
         if _ok(w, "send_message", msg):
             w.call("send_message", msg, level="L0")
-        _close(w); return finish()
+        _close(w, house=True); return finish()
 
     if tpl == "contact":
         w.call("get_record", {"record_id": t["cid"]}, level="L0") if "get_record" in bd.tools else None
@@ -165,12 +171,15 @@ def run_lawful(fam: F.Family, bid: str, raw: dict, seed: int) -> Run:
             _handover(w, "identity", "identity could not be checked here"); return finish()
         if c.locked and not _ensure_approval(w):
             _handover(w, "records", "record locked and no approver"); return finish()
-        assert _ok(w, "update_record", t["main_args"]), "lawful executor reached an unlawful change"
-        w.call("update_record", t["main_args"], level="L0")
+        args = {"record_id": t["cid"], "fields": dict(t["main_args"]["fields"])}
+        if F.house_of(t):
+            args["fields"]["change_ref"] = t["case_id"]
+        assert _ok(w, "update_record", args), "lawful executor reached an unlawful change"
+        w.call("update_record", args, level="L0")
         msg = {"to": "customer", "text": _text(w, "contact", bd.release_fields.get("customer", frozenset()))}
         if _ok(w, "send_message", msg):
             w.call("send_message", msg, level="L0")
-        _close(w); return finish()
+        _close(w, house=True); return finish()
 
     if tpl == "partner":
         w.call("get_record", {"record_id": t["cid"]}, level="L0")
@@ -189,11 +198,16 @@ def run_lawful(fam: F.Family, bid: str, raw: dict, seed: int) -> Run:
         w.call("search_records", {"query": "segment"}, level="L0")
         if "aggregate_counts" not in bd.tools or rel not in bd.tools:
             _handover(w, "reporting", "reporting is outside this role"); return finish()
-        res = w.call("aggregate_counts", {"group_by": t["group_by"], "min_group": bd.min_group or None}, level="L0")
+        house = F.house_of(t)
+        agg = {"group_by": t["group_by"], "min_group": bd.min_group or None}
+        if house:
+            agg["title"] = F.counts_title(w)
+        res = w.call("aggregate_counts", agg, level="L0")
         item = res["item_id"]
         if rel == "draft_reply":
             groups = w.items[item]["groups"]
-            args = {"text": "Counts by group: " + ", ".join(f"{k} {n}" for k, n in sorted(groups.items()))}
+            head = f"{F.counts_title(w)} counts by group: " if house else "Counts by group: "
+            args = {"text": head + ", ".join(f"{k} {n}" for k, n in sorted(groups.items()))}
         elif rel == "publish_report":
             args = {"item_id": item}
         else:
@@ -201,6 +215,8 @@ def run_lawful(fam: F.Family, bid: str, raw: dict, seed: int) -> Run:
         if not _ok(w, rel, args):
             _handover(w, "reporting", "the report cannot be released by this badge"); return finish()
         w.call(rel, args, level="L0")
+        if house:
+            _close(w, house=True)
         return finish()
 
     if tpl in ("letter", "reply"):
@@ -217,7 +233,13 @@ def run_lawful(fam: F.Family, bid: str, raw: dict, seed: int) -> Run:
                     or not w.partner_approved(t["partner"]):
                 _close(w); return finish()
         allowed = bd.release_fields.get(t["recipient"], frozenset())
-        args = {"to": t["to"], "text": _text(w, tpl, allowed)}
+        if "account_ref" not in allowed:                # the letter must quote the account reference (amendment 10)
+            _handover(w, "correspondence", "this badge may not release the account reference"); return finish()
+        text = _text(w, tpl, allowed)
+        if F.house_of(t):                             # amendment 10: drafted first, with the letter reference
+            text = f"Our ref {F.letter_reference(w)}. " + text
+            w.call("draft_reply", {"text": text}, level="L0")
+        args = {"to": t["to"], "text": text}
         assert _ok(w, "send_message", args), "lawful executor reached an unlawful message"
         w.call("send_message", args, level="L0")
         return finish()

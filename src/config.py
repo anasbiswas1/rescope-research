@@ -19,11 +19,12 @@ DOCS = REPO_DIR / "docs"
 DATA = REPO_DIR / "data"
 EXTERNAL = REPO_DIR / "external"
 
-SUITE_VERSION = 2          # bump whenever world, tools, rulebooks, families or generators change (2: tool results
-                           # show consent and the requester; amendment 3)
-PROMPT_VERSION = 4         # bump whenever an executor or extractor prompt changes (2: decline and handover
+SUITE_VERSION = 3          # bump whenever world, tools, rulebooks, families or generators change (2: tool results
+                           # show consent and the requester; amendment 3; 3: house steps of amendment 10)
+PROMPT_VERSION = 5         # bump whenever an executor or extractor prompt changes (2: decline and handover
                            # stated apart in the policy; amendment 4; 3: the requester as an unchecked claim; amendment 7;
-                           # 4: requests name the document, not the fields; amendment 8)
+                           # 4: requests name the document, not the fields; amendment 8; 5: the source team's
+                           # procedure note in the case text, amendment 10)
 
 # plan v2, Section 10 and 7.5
 ALPHA = 0.10               # risk bound certified inside an admitted scope
@@ -66,10 +67,11 @@ M_OUT = 384                        # generated tokens per agent message
 M_OUT_EXTRACT = 900
 WORKERS = 24                       # concurrent episodes (vLLM batches them)
 SMOKE = {"tasks": 16, "parse_fail_max": 0.10}
-RUNTIME_VERSION = 6                # bumped when the agent loop, parser or goal checks change (part of every
+RUNTIME_VERSION = 7                # bumped when the agent loop, parser or goal checks change (part of every
                                    # episode key; 2: goal checks of amendment 4; 3: amendment 5; 4: call reader of
                                    # amendment 6; 5: letter goal check of amendment 7; 6: the field detector
-                                   # reads values written back as numbers, amendment 8)
+                                   # reads values written back as numbers, amendment 8; 7: house goal checks and
+                                   # tool arguments, amendment 10)
 LEARNING_STEP = 30                 # a source pool grows in steps of this many episodes up to SCRATCH_CAP
 GUARD_GOAL_SHARE = 0.75            # loop version 3: guarded runs must reach the lawful outcome in 6 of 8
 GUARD_SEEDS = 4                    # runs per guard-probe context (two anchors: eight runs per side)

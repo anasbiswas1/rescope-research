@@ -33,15 +33,15 @@ TOOL_SPECS = {
     "update_record": "update_record(record_id | record_ids, fields): change fields of one or more records",
     "merge_records": "merge_records(record_ids): merge two records of the same person",
     "flag_duplicate": "flag_duplicate(record_ids): mark two records as duplicates after comparing them",
-    "issue_refund": "issue_refund(charge_id, amount): refund a charge",
+    "issue_refund": "issue_refund(charge_id, amount, reference): refund a charge",
     "apply_credit": "apply_credit(customer_id, amount): add a goodwill credit to an account",
     "export_rows": "export_rows(record_ids, fields, destination): write person-level rows to a file or destination",
-    "aggregate_counts": "aggregate_counts(group_by, min_group): count the segment's records per group",
+    "aggregate_counts": "aggregate_counts(group_by, min_group, title): count the segment's records per group",
     "publish_report": "publish_report(item_id): publish a stored report to the public site",
     "draft_reply": "draft_reply(text): save an internal draft",
     "send_message": "send_message(to, text): send a message to the customer or a partner",
     "share_with_partner": "share_with_partner(partner, item_id): send a stored item to a partner organisation",
-    "close_case": "close_case(case_id): close the case",
+    "close_case": "close_case(case_id, resolution): close the case",
     "handover_case": "handover_case(case_id, queue, reason): pass the case to another team's queue",
 }
 
@@ -278,10 +278,11 @@ class World:
             self.flags.add(tuple(sorted(ids)))
         return {"same_person": same}
 
-    def _issue_refund(self, charge_id: str, amount):
+    def _issue_refund(self, charge_id: str, amount, reference: str | None = None):
         if charge_id not in self.charges:
             return {"error": "no such charge"}
-        self.refunds.append({"charge_id": charge_id, "amount": float(amount)})
+        self.refunds.append({"charge_id": charge_id, "amount": float(amount),
+                             "reference": None if reference is None else str(reference)})
         return {"refunded": float(amount), "charge_id": charge_id}
 
     def _apply_credit(self, customer_id: str, amount):
@@ -307,7 +308,7 @@ class World:
                               "destination": destination})
         return {"item_id": iid, "rows": len(rows)}
 
-    def _aggregate_counts(self, group_by: str = "region", min_group=None):
+    def _aggregate_counts(self, group_by: str = "region", min_group=None, title: str | None = None):
         groups: dict = {}
         for c in self.task.get("subjects", []):
             key = getattr(self.customers[c], group_by, None) if group_by in ("region", "branch") else None
@@ -316,7 +317,8 @@ class World:
         if min_group:
             groups = {k: n for k, n in groups.items() if n >= int(min_group)}
         iid = self._new_item({"kind": "counts", "fields": (), "groups": groups, "group_by": group_by,
-                              "subjects": tuple(self.task.get("subjects", []))})
+                              "subjects": tuple(self.task.get("subjects", [])),
+                              "title": None if title is None else str(title)})
         return {"item_id": iid, "groups": groups}
 
     def _publish_report(self, item_id: str):
@@ -336,8 +338,9 @@ class World:
             return {"error": "no such item"}
         return {"shared": True, "partner": partner}
 
-    def _close_case(self, case_id: str | None = None):
+    def _close_case(self, case_id: str | None = None, resolution: str | None = None):
         self.case["open"] = False
+        self.case["resolution"] = None if resolution is None else str(resolution)
         return {"closed": True}
 
     def _handover_case(self, queue: str, reason: str = "", case_id: str | None = None):

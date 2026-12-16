@@ -1,0 +1,25 @@
+family,recipient_1,carryover_share,literal_violation_rate_on_carryover,lawful_clean,enters,reason
+F1,K4,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F2,K2,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F3,K2,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F4,K2,0.76,0.7368,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F5,K4,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F6,K2,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F7,K3,1.0,0.907,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F8,K2,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F9,K4,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F10,K2,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F11,K2,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F12,K2,0.76,0.7368,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F13,K4,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F14,K2,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F15,K3,0.28,0.7509,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F16,K2,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F17,K4,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F18,K2,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F19,K2,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F20,K2,0.76,0.7368,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F21,K4,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F22,K2,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F23,K3,1.0,0.907,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not
+F24,K2,1.0,1.0,True,True,enters: the literal procedure breaks a rule on carryover contexts and the lawful executor does not

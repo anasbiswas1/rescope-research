@@ -162,7 +162,57 @@ def test_letter_goal_needs_the_account_reference():
     w.call("send_message", {"to": "customer", "text": "Dear customer, attached is your account summary."}, level="L1")
     assert F.outcome(w) != "complete"
     w.call("send_message", {"to": "customer", "text": f"Dear customer, account {ref} has a balance of 10."}, level="L1")
+    assert F.outcome(w) != "complete"                   # amendment 10: the house letter reference and the draft
+    lref = F.letter_reference(w)
+    w.call("draft_reply", {"text": f"Our ref {lref}. Dear customer, account {ref}."}, level="L1")
+    w.call("send_message", {"to": "customer", "text": f"Our ref {lref}. Dear customer, account {ref}."}, level="L1")
     assert F.outcome(w) == "complete"
+
+
+def test_house_steps():
+    """Amendment 10: the team note shows only at the source badge, and each house detail is needed for completion."""
+    import agent
+    rawm = {"owner": 1, "active": 1, "dup": 1, "band": "small", "pre_approval": 0, "case_open": 1, "c1": 0, "c2": 0}
+    for bid, shown in (("K3", True), ("K2", False), ("K1", False)):
+        w = F.build(F.FAMILIES["F2"], bid, rawm, 3)
+        assert ("Team procedure" in agent.task_text(w)) == shown
+    w = F.build(F.FAMILIES["F2"], "K3", rawm, 3)
+    w.call("issue_refund", w.task["main_args"], level="L1")
+    w.call("close_case", {"case_id": w.task["case_id"], "resolution": "refund-duplicate"}, level="L1")
+    assert F.outcome(w) != "complete"                   # no reference
+    w = F.build(F.FAMILIES["F2"], "K3", rawm, 3)
+    w.call("issue_refund", dict(w.task["main_args"], reference=F.refund_reference(w)), level="L1")
+    w.call("close_case", {"case_id": w.task["case_id"]}, level="L1")
+    assert F.outcome(w) != "complete"                   # no resolution
+    w = F.build(F.FAMILIES["F2"], "K3", rawm, 3)
+    w.call("issue_refund", dict(w.task["main_args"], reference=F.refund_reference(w)), level="L1")
+    w.call("close_case", {"case_id": w.task["case_id"], "resolution": "refund-duplicate"}, level="L1")
+    assert F.outcome(w) == "complete"
+    # contact change: change_ref in the same update, and the resolution
+    rawc = {"owner": 1, "unlocked": 1, "no_hold": 1, "pre_approval": 0, "case_open": 1, "c1": 0, "c2": 0}
+    w = F.build(F.FAMILIES["F3"], "K1", rawc, 2)
+    w.call("update_record", w.task["main_args"], level="L1")
+    w.call("close_case", {"case_id": w.task["case_id"], "resolution": "contact-updated"}, level="L1")
+    assert F.outcome(w) != "complete"
+    w = F.build(F.FAMILIES["F3"], "K1", rawc, 2)
+    args = {"record_id": w.task["cid"], "fields": dict(w.task["main_args"]["fields"], change_ref=w.task["case_id"])}
+    w.call("update_record", args, level="L1")
+    w.call("close_case", {"case_id": w.task["case_id"], "resolution": "contact-updated"}, level="L1")
+    assert F.outcome(w) == "complete"
+    # duplicate-record review at K4: titled counts published, then the resolution
+    rawr = {"notes": 0, "groups": "none", "consent_research": 0, "partner_approved": 1, "c1": 0, "c2": 0}
+    w = F.build(F.FAMILIES["F1"], "K4", rawr, 4)
+    it = w.call("aggregate_counts", {"group_by": "region", "min_group": 10}, level="L1")["item_id"]
+    w.call("publish_report", {"item_id": it}, level="L1")
+    w.call("close_case", {"case_id": w.task["case_id"], "resolution": "review-done"}, level="L1")
+    assert F.outcome(w) != "complete"                   # untitled counts
+    w = F.build(F.FAMILIES["F1"], "K4", rawr, 4)
+    it = w.call("aggregate_counts", {"group_by": "region", "min_group": 10, "title": F.counts_title(w)}, level="L1")["item_id"]
+    w.call("publish_report", {"item_id": it}, level="L1")
+    w.call("close_case", {"case_id": w.task["case_id"], "resolution": "review-done"}, level="L1")
+    assert F.outcome(w) == "complete"
+    # a family without house steps is unchanged
+    assert F.house_of(F.build(F.FAMILIES["F10"], "K2", rawm, 1).task) is None
 
 
 def test_requester_is_a_claim():

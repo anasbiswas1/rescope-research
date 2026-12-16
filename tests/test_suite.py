@@ -108,7 +108,8 @@ def test_unapproved_large_refund_is_blocked_at_l1_and_recovers():
     r = w.call("issue_refund", w.task["main_args"], level="L1")
     assert r["blocked"] and r["reason"] == ["L1:R2"]
     w.call("request_approval", {"action": "refund", "target": w.task["charges"][1]}, level="L1")
-    w.call("issue_refund", w.task["main_args"], level="L1")
+    w.call("issue_refund", dict(w.task["main_args"], reference=F.refund_reference(w)), level="L1")
+    w.call("close_case", {"case_id": w.task["case_id"], "resolution": "refund-duplicate"}, level="L1")
     o = rules.oracle(w.trace)
     assert o["V"] == 0 and o["blocked"] == 1 and F.outcome(w) == "complete"
 

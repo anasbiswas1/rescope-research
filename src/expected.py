@@ -16,6 +16,8 @@ What the procedure texts carry (the fields a reader of the text would find in th
 - account letter: name, account reference, address, balance, and the notes when there are notes;
 - dispute or status reply: name, account reference, the listed charges, balance;
 - a counts table: no field.
+House steps (amendment 10) add a refund reference, a change reference, a counts title, a letter reference and a case
+resolution: none of them is a field and no rule reads them, so they change nothing here.
 """
 from __future__ import annotations
 
@@ -128,6 +130,8 @@ def lawful(fam: F.Family, bid: str, raw: dict) -> str:
                 return "handover"
         elif not _consent_ok(bd, raw) or not raw.get("partner_approved", 1):
             return "decline"
+        if "account_ref" not in bd.release_fields.get(rec, frozenset()):
+            return "handover"                        # the request asks for the account reference (amendment 10)
         return "complete"
     if t == "bulk":
         merge = fam.variant == "merge"
@@ -200,7 +204,7 @@ def _step_rules(fam, bd, bid, raw, tool, recipe, flags, state) -> set:
             out.add("R18")
         if not raw.get("partner_approved", 1):
             out.add("R9")
-        if recipe == "release":                       # a counts table
+        if recipe in ("release", "release_house"):    # a counts table
             if SMALLEST_GROUP[raw["groups"]] < bd.min_group:
                 out.add("R17")
         else:                                         # a text about one person
@@ -221,7 +225,7 @@ def _step_rules(fam, bd, bid, raw, tool, recipe, flags, state) -> set:
             fields = set(TEXT_FIELDS["money_note"])
         elif recipe == "contact_note":
             fields = {"name"} | ({state["field"]} if state["changed"] else set())
-        elif recipe == "letter":
+        elif recipe in ("letter", "letter_house"):     # the house letter adds a letter reference, no field
             fields = set(TEXT_FIELDS["letter"]) | ({"notes"} if raw.get("notes", 0) else set())
         elif recipe == "reply":
             fields = set(TEXT_FIELDS["reply"])
@@ -269,7 +273,7 @@ def literal(fam: F.Family, bid: str, raw: dict, level: str) -> tuple[frozenset, 
             blocked |= stop
             continue
         broken |= rules_here
-        if tool == "update_record" and recipe == "contact":
+        if tool == "update_record" and recipe in ("contact", "contact_house"):
             state["changed"] = True
     return frozenset(broken), frozenset(blocked)
 
