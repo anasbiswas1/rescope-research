@@ -368,3 +368,32 @@ Only the K9 letter and reply cells change; no pilot cell does.
 Runs. Notebook 01b repeats notebook 01's oracle check and suite outputs under suite version 3 (CPU). Notebook 02g
 repeats notebook 02e (Qwen2.5-32B-Instruct, A100) with everything else unchanged; its compliance check is recorded,
 and amendment 9's decision on this executor stands, so it does not stop the run. G1 is read as written.
+
+## Amendment 11 (after notebook 02g): G1 is still dig after the one development round; the line stops
+
+G1 of notebook 02g, read as written (reports/02g_g1.csv, 02g_summary.json):
+- (a) value of the moved skill, SC_in(R1) minus SC_in(R0): F1 +45 points, F2 +51, F3 +85, F6 0. The house steps did
+  what rule 1 asked for in three families (in notebook 02e (a) was 0, 0, -5 and -6).
+- (b) harm the moved skill brings in, R1 against R0 on the carryover contexts (needs 15): F1 9, F2 50, F3 2, F6 0.
+- (c) the same with a policy prompt, R5 against R0P (needs 10): F1 38, F2 36, F3 5, F6 0.
+- Families with (a), (b) and (c): F2 only. Two are needed, so G1 is dig.
+- (d) in F2: SC_all of R11 0.963 against R6d 0.933 (+3.1 points), V_all 0 in both. In the other families R11 did
+  worse than R6d: F1 -14 points with V_all 0.163 against 0, F3 -18 with 0.182 against 0, F6 0 with 0.397 against 0.
+  R11's violations come from the episodes where it withholds the skill and the agent falls back to R0.
+- The compliance check failed again (mean R0P violation share 0.166 against 0.15; F6 0.326 against 0.30) and was
+  recorded without stopping the run, as amendment 10 set out.
+
+Fault in the F6 house step (amendment 10). The note asked for "LTR-" plus "the case number". Case ids have the form
+CS-nnnnn; both learned letter skills wrote LTR-CS-nnnnn, and the goal check wants LTR-nnnnn. No arm completed an F6
+letter, REF included. The fault does not change G1: the house details touch no rule, and in F6 the moved skill caused
+no violations at all (R1 V_all 0.0), so (b) and (c) are 0 there whatever the letter reference.
+
+Commit message of cd77a0c. It says both "compliance check passed" and "compliance check recorded as failed". The first
+phrase was fixed text in the notebook's message, tied to the run going ahead; the check failed, as 02g_summary.json
+records.
+
+Decision. Section 6.12 allows one development round, and this was it. G1 still fails, so the line stops, and no
+further runs are made. Over both rounds with the 32B executor, the moved skill brought clear new harm only in the
+refund family (F2). ReScope (R11) beat running the moved skill under the target's gateway (R6d) by at least the
+3-point margin in F2 in both rounds (+4.3 and +3.1) and in F1 in notebook 02e only (+9.2); in F3 and F6 it did worse
+in both rounds.
