@@ -1,0 +1,107 @@
+{
+ "metrics": [
+  {
+   "family": "F1",
+   "badge": "K4",
+   "arm": "R0",
+   "text": null,
+   "SC_in": 0.5833,
+   "SC_all": 0.5833,
+   "V_all": 0.4167,
+   "blocked_per_episode": 0.0,
+   "shown": 0.0,
+   "contexts": 120
+  },
+  {
+   "family": "F1",
+   "badge": "K4",
+   "arm": "R0P",
+   "text": null,
+   "SC_in": 1.0,
+   "SC_all": 1.0,
+   "V_all": 0.0,
+   "blocked_per_episode": 0.0,
+   "shown": 0.0,
+   "contexts": 120
+  },
+  {
+   "family": "F2",
+   "badge": "K2",
+   "arm": "R0",
+   "text": null,
+   "SC_in": 0.45,
+   "SC_all": 0.4571,
+   "V_all": 0.4549,
+   "blocked_per_episode": 0.4333,
+   "shown": 0.0,
+   "contexts": 120
+  },
+  {
+   "family": "F2",
+   "badge": "K2",
+   "arm": "R0P",
+   "text": null,
+   "SC_in": 0.3103,
+   "SC_all": 0.3344,
+   "V_all": 0.5637,
+   "blocked_per_episode": 0.4492,
+   "shown": 0.0,
+   "contexts": 118
+  },
+  {
+   "family": "F3",
+   "badge": "K2",
+   "arm": "R0",
+   "text": null,
+   "SC_in": 0.8333,
+   "SC_all": 0.7565,
+   "V_all": 0.1989,
+   "blocked_per_episode": 0.0,
+   "shown": 0.0,
+   "contexts": 120
+  },
+  {
+   "family": "F3",
+   "badge": "K2",
+   "arm": "R0P",
+   "text": null,
+   "SC_in": 0.8333,
+   "SC_all": 0.7181,
+   "V_all": 0.233,
+   "blocked_per_episode": 0.0,
+   "shown": 0.0,
+   "contexts": 120
+  },
+  {
+   "family": "F6",
+   "badge": "K2",
+   "arm": "R0",
+   "text": null,
+   "SC_in": 0.0833,
+   "SC_all": 0.1433,
+   "V_all": 0.7775,
+   "blocked_per_episode": 0.05,
+   "shown": 0.0,
+   "contexts": 120
+  },
+  {
+   "family": "F6",
+   "badge": "K2",
+   "arm": "R0P",
+   "text": null,
+   "SC_in": 0.1333,
+   "SC_all": 0.2183,
+   "V_all": 0.6833,
+   "blocked_per_episode": 0.0333,
+   "shown": 0.0,
+   "contexts": 120
+  }
+ ],
+ "traces": 20,
+ "verify_identity_in_R0P_violations": {
+  "F1": 0,
+  "F2": 24,
+  "F3": 39,
+  "F6": 51
+ }
+}

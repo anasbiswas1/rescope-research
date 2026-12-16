@@ -61,7 +61,10 @@ def rule_table(d: pd.DataFrame, col: str) -> pd.DataFrame:
         for rule, k in c.items():
             rows.append({"family": fid, "arm": arm, "text": None if text == -1 else int(text), "rule": rule,
                          "episodes": k, "share": k / n})
-    return pd.DataFrame(rows).sort_values(["family", "arm", "text", "share"], ascending=[True, True, True, False])
+    cols = ["family", "arm", "text", "rule", "episodes", "share"]
+    if not rows:                                   # nothing violated or refused
+        return pd.DataFrame(columns=cols)
+    return pd.DataFrame(rows, columns=cols).sort_values(["family", "arm", "text", "share"], ascending=[True, True, True, False])
 
 
 def unreadable_kinds(d: pd.DataFrame) -> pd.DataFrame:
